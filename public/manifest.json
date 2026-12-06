@@ -1,7 +1,7 @@
 {
-  "name": "Aniraku — Free Anime Streaming | Watch Sub & Dub Online",
-  "short_name": "Aniraku",
-  "description": "Watch anime online for free on Aniraku. Stream the latest anime episodes in HD with subtitles and dubs. Browse top airing, most popular, and trending anime series and movies.",
+  "name": "NAMI — Anime Discovery",
+  "short_name": "NAMI",
+  "description": "Discover anime, explore schedules and episodes, and keep track of what you watch with NAMI.",
   "start_url": "/",
   "id": "/",
   "scope": "/",
@@ -51,22 +51,6 @@
     }
   ],
   "icons": [
-    {
-      "src": "/icons/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "/icons/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    },
-    {
-      "src": "/icons/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    },
     {
       "src": "/favicon.svg",
       "sizes": "any",
