@@ -1,12 +1,12 @@
-// Aniraku Client-Side SEO Helper
+// NAMI Client-Side SEO Helper
 // Handles dynamic document.title, meta tags, canonical URLs,
 // and JSON-LD structured data for SPA route changes.
 //
 // Usage (inside a page component):
 //   useSeo({
-//     title: 'Schedule — ... | Aniraku',
+//     title: 'Schedule — ... | NAMI',
 //     description: '...',
-//     canonicalPath: '/schedule',      // → https://www.aniraku.tech/schedule
+//     canonicalPath: '/schedule',      // → typeof window !== 'undefined' ? window.location.origin : ''/schedule
 //     jsonLd: breadcrumbLd('Schedule', '/schedule'),
 //     noindex: false,                   // optional robots noindex
 //   });
@@ -19,7 +19,7 @@
 import { useEffect } from 'react';
 
 /** Canonical site origin — visible/canonical brand domain. */
-export const SITE_URL = 'https://www.aniraku.tech';
+export const SITE_URL = typeof window !== 'undefined' ? window.location.origin : '';
 
 export interface SeoOptions {
   /** Document title + <title> + og:title + twitter:title + meta[name=title]. */
@@ -115,7 +115,7 @@ function setStructuredData(nodes: object[]): void {
 }
 
 /**
- * BreadcrumbList shaped like Aniraku's seo.js (Home → current page).
+ * BreadcrumbList shaped like NAMI's seo.js (Home → current page).
  * Exported so Watch/Info integrations can reuse it later.
  */
 export function breadcrumbLd(name: string, path: string): object {
