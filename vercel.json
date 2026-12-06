@@ -73,6 +73,18 @@
       "destination": "https://nami-backend-4k19.onrender.com/api/v1/anime/:id/relations"
     },
     {
+      "source": "/api/v1/servers",
+      "destination": "https://nami-backend-4k19.onrender.com/api/v1/servers"
+    },
+    {
+      "source": "/api/v1/stream",
+      "destination": "https://nami-backend-4k19.onrender.com/api/v1/stream"
+    },
+    {
+      "source": "/api/v1/proxy",
+      "destination": "https://nami-backend-4k19.onrender.com/api/v1/proxy"
+    },
+    {
       "source": "/((?!api/|\\.well-known/|assets/|fonts/|favicon\\.svg|favicon\\.ico|manifest\\.json|sitemap\\.xml|sitemaps/|robots\\.txt|og-image\\.png|google0e4c03928112e656\\.html|icons/|sw\\.js|registerSW\\.js|workbox-.*\\.js|random-pool\\.json|Duzn7\\.jpg).*)",
       "destination": "/index.html"
     }
