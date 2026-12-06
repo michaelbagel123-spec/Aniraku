@@ -85,6 +85,14 @@
       "destination": "https://nami-backend-4k19.onrender.com/api/v1/proxy"
     },
     {
+      "source": "/api/v1/:path*",
+      "destination": "https://nami-backend-4k19.onrender.com/api/v1/:path*"
+    },
+    {
+      "source": "/ani/v1/:path*",
+      "destination": "https://nami-backend-4k19.onrender.com/ani/v1/:path*"
+    },
+    {
       "source": "/((?!api/|\\.well-known/|assets/|fonts/|favicon\\.svg|favicon\\.ico|manifest\\.json|sitemap\\.xml|sitemaps/|robots\\.txt|og-image\\.png|google0e4c03928112e656\\.html|icons/|sw\\.js|registerSW\\.js|workbox-.*\\.js|random-pool\\.json|Duzn7\\.jpg).*)",
       "destination": "/index.html"
     }
