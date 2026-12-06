@@ -8,54 +8,42 @@
     <meta name="color-scheme" content="dark light" />
     <meta
       name="description"
-      content="Watch anime online for free on Aniraku. Stream the latest anime episodes in HD with subtitles and dubs. Browse top airing, most popular, and trending anime series and movies. Open-source anime streaming platform powered by AniList."
+      content="Discover anime, explore schedules and episodes, and keep track of what you watch with NAMI."
     />
     <!-- theme-color placeholder; the bootstrap script fills the active value -->
     <meta name="theme-color" content="#080808" />
 
-    <!-- Primary SEO — ported from Aniraku (https://www.aniraku.tech) -->
-    <title>Aniraku — Free Anime Streaming | Watch Sub &amp; Dub Online</title>
-    <meta name="title" content="Aniraku — Free Anime Streaming | Watch Sub &amp; Dub Online" />
+    <!-- Primary SEO — ported from NAMI (https://www.NAMI.tech) -->
+    <title>NAMI — Anime Discovery</title>
+    <meta name="title" content="NAMI — Anime Discovery" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="googlebot" content="index, follow, max-image-preview:large" />
-    <meta name="author" content="Aniraku Contributors" />
-    <meta name="application-name" content="Aniraku" />
+    <meta name="author" content="NAMI contributors" />
+    <meta name="application-name" content="NAMI" />
     <meta name="generator" content="Vite + React" />
     <meta name="referrer" content="origin-when-cross-origin" />
     <meta name="format-detection" content="telephone=no, email=no, address=no" />
-    <meta name="google-site-verification" content="TDZR-G7WY51G5GXyVRg7sJLdrO3mASOSFP7gADbgC90" />
-
     <!-- Canonical: set per-route by src/utils/seo.ts (useSeo). A static
          homepage canonical on every SPA route made Google flag the site as
          "Duplicate, Google chose different canonical than user". -->
 
-    <!-- Open Graph — ported verbatim from Aniraku (absolute URLs on aniraku.tech) -->
+    <!-- Open Graph metadata for NAMI -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Aniraku — Free Anime Streaming | Watch Sub &amp; Dub Online" />
-    <meta property="og:description" content="Watch anime online for free on Aniraku. Stream the latest anime episodes in HD with subtitles and dubs. Browse top airing, most popular, and trending anime series and movies." />
-    <meta property="og:image" content="https://www.aniraku.tech/og-image.png" />
-    <meta property="og:image:width" content="1366" />
-    <meta property="og:image:height" content="657" />
-    <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:alt" content="Aniraku — Free Anime Streaming Platform" />
+    <meta property="og:title" content="NAMI — Anime Discovery" />
+    <meta property="og:description" content="Discover anime, explore schedules and episodes, and keep track of what you watch with NAMI." />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:site_name" content="Aniraku" />
+    <meta property="og:site_name" content="NAMI" />
 
-    <!-- Twitter Card — ported verbatim from Aniraku -->
+    <!-- Twitter card metadata for NAMI -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Aniraku — Free Anime Streaming | Watch Sub &amp; Dub Online" />
-    <meta name="twitter:description" content="Watch anime online for free on Aniraku. Stream the latest anime episodes in HD with subtitles and dubs." />
-    <meta name="twitter:image" content="https://www.aniraku.tech/og-image.png" />
-    <meta name="twitter:site" content="@sho_islam0311" />
-    <meta name="twitter:creator" content="@sho_islam0311" />
-    <meta name="twitter:image:alt" content="Aniraku — Free Anime Streaming Platform" />
-
-    <!-- PWA / Apple — ported from Aniraku -->
+    <meta name="twitter:title" content="NAMI — Anime Discovery" />
+    <meta name="twitter:description" content="Watch anime online for free on NAMI. Stream the latest anime episodes in HD with subtitles and dubs." />
+    <!-- PWA / Apple metadata for NAMI -->
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="Aniraku" />
-    <link rel="apple-touch-icon" href="/icons/icon-180.png" />
+    <meta name="apple-mobile-web-app-title" content="NAMI" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
 
     <!-- Icons / manifest — SVG favicon (modern browsers) with an ICO +
          PNG fallback chain for older clients and OS integrations -->
@@ -64,7 +52,7 @@
     <link rel="icon" type="image/png" href="/icons/icon-192.png" sizes="192x192" />
     <link rel="manifest" href="/manifest.json" />
 
-    <!-- Apple splash screens: none (Aniraku ships none; legacy splash PNGs orphaned on disk) -->
+    <!-- Apple splash screens: none (NAMI ships none; legacy splash PNGs orphaned on disk) -->
 
     <!-- Performance hints (streaming server config — provenance: live site) -->
     <link rel="preconnect" href="https://graphql.anilist.co" crossorigin />
@@ -111,28 +99,28 @@
       // on first paint, before the bundle boots.
       try {
         if (
-          localStorage.getItem('aniraku:settings') == null &&
+          localStorage.getItem('NAMI:settings') == null &&
           localStorage.getItem('miruro:settings') != null
         ) {
           localStorage.setItem(
-            'aniraku:settings',
+            'NAMI:settings',
             localStorage.getItem('miruro:settings'),
           );
         }
         if (
-          localStorage.getItem('aniraku:settings:theme') == null &&
+          localStorage.getItem('NAMI:settings:theme') == null &&
           localStorage.getItem('miruro:settings:theme') != null
         ) {
           localStorage.setItem(
-            'aniraku:settings:theme',
+            'NAMI:settings:theme',
             localStorage.getItem('miruro:settings:theme'),
           );
         }
       } catch (e2) {}
       var t = "dark";
       try {
-        var s = JSON.parse(localStorage.getItem("aniraku:settings") || "null");
-        t = (s && s.theme) || JSON.parse(localStorage.getItem("aniraku:settings:theme")) || null;
+        var s = JSON.parse(localStorage.getItem("NAMI:settings") || "null");
+        t = (s && s.theme) || JSON.parse(localStorage.getItem("NAMI:settings:theme")) || null;
       } catch (e) {}
       if (!t) {
         /* local legacy fallback: pre-migration installs stored the theme here
@@ -163,94 +151,13 @@
 
 
     <!-- ========================================================= -->
-    <!-- JSON-LD Structured Data (ported from Aniraku) -->
+    <!-- Structured data is injected per route by the SEO helper. -->
     <!-- ========================================================= -->
 
     <!-- Organization -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "Aniraku",
-      "url": "https://www.aniraku.tech",
-      "logo": "https://www.aniraku.tech/og-image.png",
-      "description": "Aniraku is an open-source anime streaming media client. Watch anime online for free with subtitles and dubs.",
-      "sameAs": [
-        "https://github.com/Aniraku/Aniraku",
-        "https://twitter.com/sho_islam0311"
-      ],
-      "foundingDate": "2025",
-      "license": "https://www.aniraku.tech/license"
-    }
-    </script>
-
     <!-- WebSite with SearchAction (search route: /search?query=) -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "Aniraku",
-      "url": "https://www.aniraku.tech",
-      "description": "Free anime streaming platform. Watch anime online in HD with subtitles and dubs. Browse top airing, most popular, and trending anime.",
-      "inLanguage": "en-US",
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": {
-          "@type": "EntryPoint",
-          "urlTemplate": "https://www.aniraku.tech/search?query={search_term_string}"
-        },
-        "query-input": "required name=search_term_string"
-      }
-    }
-    </script>
-
     <!-- WebApplication -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "Aniraku",
-      "url": "https://www.aniraku.tech",
-      "applicationCategory": "EntertainmentApplication",
-      "operatingSystem": "Web Browser",
-      "description": "Open-source anime media client for streaming anime online. Features include watch sub and dub anime, browse by genre, airing schedule, and personalized catalog.",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD",
-        "description": "Free to use"
-      },
-      "featureList": [
-        "Watch anime online in HD",
-        "Subtitles and dub support",
-        "Browse by genre",
-        "Airing schedule",
-        "Top rated anime",
-        "Most popular anime",
-        "Anime movies",
-        "TV series catalog",
-        "A-Z anime list",
-        "Search anime"
-      ]
-    }
-    </script>
-
     <!-- BreadcrumbList for Homepage -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://www.aniraku.tech/"
-        }
-      ]
-    }
-    </script>
-
     <!-- Speculative navigation for info/watch -->
     <script type="speculationrules">
       {
@@ -268,7 +175,7 @@
     <div id="root"></div>
     <noscript>
       <p>
-        Aniraku requires JavaScript.
+        NAMI requires JavaScript.
         <a href="https://outdatedbrowser.com">Upgrade your browser</a>
       </p>
     </noscript>
