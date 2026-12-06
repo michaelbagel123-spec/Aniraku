@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="NAMI">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#151b36"/>
+      <stop offset="1" stop-color="#070b18"/>
+    </linearGradient>
+    <linearGradient id="n" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a8f3e8"/>
+      <stop offset="0.55" stop-color="#70b8ff"/>
+      <stop offset="1" stop-color="#b39cff"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="30" fill="url(#bg)"/>
+  <path d="M31 94V34h15l36 39V34h15v60H82L46 55v39z" fill="url(#n)"/>
+  <circle cx="98" cy="27" r="5" fill="#a8f3e8"/>
+</svg>
