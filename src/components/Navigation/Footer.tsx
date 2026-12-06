@@ -17,8 +17,8 @@ const TMDB_LOGO_URL =
   'https://www.themoviedb.org/assets/v4/logos/v2/blue_long_2-9665a76b1ae401a510ec1e0ca40ddcb3b0cfe45f1d51b77a308fea0845885648.svg';
 
 // Old footer external links (GitHub + issues), targets.
-const GITHUB_URL = 'https://github.com/Aniraku/Aniraku';
-const GITHUB_ISSUES_URL = 'https://github.com/Aniraku/Aniraku/issues';
+const GITHUB_URL = 'https://github.com/michaelbagel123-spec/Aniraku';
+const GITHUB_ISSUES_URL = 'https://github.com/michaelbagel123-spec/Aniraku/issues';
 
 const THEMES = ['system', 'light', 'dark', 'anilist', 'catppuccin'] as const;
 type ThemeName = (typeof THEMES)[number];
@@ -98,7 +98,7 @@ const Footer = () => {
               data-issub="true"
               style={{ padding: 0, flex: '0 1 auto' }}
             >
-              &copy; 2026 Aniraku Contributors &middot; AGPL-3.0 &middot; Not
+              &copy; 2026 NAMI contributors &middot; AGPL-3.0 &middot; Not
               affiliated with AniList or any studio
             </p>
           </div>
@@ -111,7 +111,7 @@ const Footer = () => {
           </p>
         </div>
 
-        {/* live Sub Footer: verbatim Aniraku copyright + version badge +
+        {/* live Sub Footer: verbatim NAMI copyright + version badge +
             theme buttons (setTheme, not toggle); site-credit line removed
             (delta-2). RESTORED: legal nav + GitHub/issues + TMDB (user's
             later approval). The base stylesheet flips this container to a
