@@ -302,11 +302,11 @@ const Navbar = () => {
                   <line x1='3' y1='18' x2='21' y2='18'></line>
                 </svg>
               </button>
-              <Link to='/' className='navLogo' title='NAMI'>
+              <Link to='/' className='navLogo' title='AlfAnime'>
                 <img
                   src={BRAND_LOGO}
-                  alt='NAMI'
-                  aria-label='NAMI'
+                  alt='AlfAnime'
+                  aria-label='AlfAnime'
                   width='32'
                   height='32'
                 />
@@ -419,8 +419,8 @@ const Navbar = () => {
                 onClick={() =>
                   window.dispatchEvent(new Event('aniraku:open-support'))
                 }
-                title='Support NAMI'
-                aria-label='Support NAMI'
+                title='Support AlfAnime'
+                aria-label='Support AlfAnime'
               >
                 <FaHeart size={14} />
               </button>
