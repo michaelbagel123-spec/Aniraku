@@ -388,7 +388,7 @@ const SlideDetails: FC<{ anime: Anime }> = ({ anime }) => {
     : undefined;
 
   return (
-    <ContentDetails style={{ transform, opacity }}>
+    <ContentDetails className='home-hero-details' style={{ transform, opacity }}>
       {/* Logo wordmark first, the small info row directly BELOW it */}
       {showLogo ? (
         <TitleImage
@@ -498,7 +498,7 @@ export const HomeCarousel: FC<HomeCarouselProps> = ({ data = [] }) => {
   }
 
   return (
-    <Wrapper>
+    <Wrapper className='home-hero-glass'>
       <HeroSwiper
         modules={[Autoplay, EffectFade, Keyboard]}
         effect='fade'
