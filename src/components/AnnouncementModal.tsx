@@ -50,7 +50,7 @@ const AnnouncementModal = () => {
             <i />
             <i />
           </Signal>
-          <span>Aniraku announcement</span>
+          <span>AlfAnime announcement</span>
           <CloseButton type='button' onClick={close} aria-label='Dismiss announcement'>
             <FaTimes />
           </CloseButton>
