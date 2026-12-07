@@ -1,7 +1,7 @@
 {
-  "name": "NAMI — Anime Discovery",
-  "short_name": "NAMI",
-  "description": "Discover anime, explore schedules and episodes, and keep track of what you watch with NAMI.",
+  "name": "AlfAnime — Anime Discovery",
+  "short_name": "AlfAnime",
+  "description": "Discover anime, explore schedules and episodes, and keep track of what you watch with AlfAnime.",
   "start_url": "/",
   "id": "/",
   "scope": "/",
