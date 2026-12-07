@@ -69,8 +69,8 @@ const SideMenu = ({ isOpen, onClose }: SideMenuProps) => {
       )}
       <div className={`sideMenu ${isOpen ? 'open' : ''}`} role="dialog" aria-label="Side Menu">
         <div className="sideMenuHeader">
-          <Link to="/" className="sideMenuLogo" onClick={onClose} title="NAMI">
-            <img src={BRAND_LOGO} alt="NAMI" />
+          <Link to="/" className="sideMenuLogo" onClick={onClose} title="AlfAnime">
+            <img src={BRAND_LOGO} alt="AlfAnime" />
           </Link>
           <button
             className="sideMenuClose"
@@ -164,7 +164,7 @@ const SideMenu = ({ isOpen, onClose }: SideMenuProps) => {
                     : userData?.name || 'Profile'}
                 </span>
                 {supabaseUser && (
-                  <span className="profileMeta">Signed in to NAMI</span>
+                  <span className="profileMeta">Signed in to AlfAnime</span>
                 )}
               </div>
             </Link>
