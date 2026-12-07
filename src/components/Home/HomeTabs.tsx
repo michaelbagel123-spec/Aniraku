@@ -146,9 +146,9 @@ export const HomeTabs: React.FC<{
   const showPager = page > 1 || hasNextPage;
 
   return (
-    <TabsRow>
+    <TabsRow className='home-tabs-glass'>
       <ScrollableTabContainer>
-        <TabsContainer>
+        <TabsContainer className='home-tabs-list-glass'>
           <Tab
             $isActive={activeTab === 'newest'}
             onClick={() => onTabChange('newest')}
