@@ -1138,7 +1138,7 @@ function getHeightPresentation(height: number) {
 function getQualityHeight(value: unknown): number {
   const presentation = getQualityPresentation(value);
   if (presentation.rank > 0) return presentation.rank;
-  const match = String(value ?? '').match(/(?:^|\\D)(\\d{3,4})p?(?:\\D|$)/i);
+  const match = String(value ?? '').match(/[0-9]{3,4}/);
   return match ? Number(match[1]) : 0;
 }
 
