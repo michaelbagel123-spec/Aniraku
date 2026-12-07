@@ -130,6 +130,10 @@ const sanitizeServers = (list: any[]): any[] => {
   const seen = new Set<string>();
   return (Array.isArray(list) ? list : []).filter((s: any) => {
     const name = s?.name;
+    // Warabi (AniPM's primary slot) is unreliable in this app. Remove it
+    // before default selection and the provider picker so it can never be
+    // auto-selected; leave Daifuku/Nama and all other providers available.
+    if (String(name ?? '').trim().toLowerCase() === 'warabi') return false;
     if (!name || seen.has(name)) return false;
     seen.add(name);
     return (s?.sources ?? []).some((x: any) => {
