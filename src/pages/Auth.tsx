@@ -1,5 +1,5 @@
 // Login / signup / forgot-password screen, selected by `mode`. Every
-// user-visible brand string says "Aniraku". UI availability honours
+// user-visible brand string says "AlfAnime". UI availability honours
 // isSupabaseConfigured (username check and recovery request gate);
 // login/signup attempts surface the transport error from the placeholder
 // client when env vars are missing.
@@ -523,15 +523,15 @@ const Auth = ({ mode }: { mode: 'login' | 'signup' | 'forgot' }) => {
   // previousTitle restore on unmount), so the two writes never disagree.
   useSeo({
     title: isForgot
-      ? 'Reset Password · Aniraku'
+      ? 'Reset Password · AlfAnime'
       : isLogin
-        ? 'Sign In · Aniraku'
-        : 'Create Account · Aniraku',
+        ? 'Sign In · AlfAnime'
+        : 'Create Account · AlfAnime',
     description: isForgot
-      ? 'Reset your Aniraku account password. A secure reset link is sent to your email so you can choose a new one.'
+      ? 'Reset your AlfAnime account password. A secure reset link is sent to your email so you can choose a new one.'
       : isLogin
-        ? 'Sign in to Aniraku to sync bookmarks, watch history, ratings, and community activity across devices.'
-        : 'Create a free Aniraku account to sync bookmarks, watch history, ratings, and community activity across devices.',
+        ? 'Sign in to AlfAnime to sync bookmarks, watch history, ratings, and community activity across devices.'
+        : 'Create a free AlfAnime account to sync bookmarks, watch history, ratings, and community activity across devices.',
     canonicalPath: isForgot
       ? '/auth/forgot-password'
       : isLogin
@@ -540,14 +540,14 @@ const Auth = ({ mode }: { mode: 'login' | 'signup' | 'forgot' }) => {
     noindex: true,
   });
 
-  // Aniraku route titles.
+  // AlfAnime route titles.
   useEffect(() => {
     const previousTitle = document.title;
     document.title = isForgot
-      ? 'Reset Password · Aniraku'
+      ? 'Reset Password · AlfAnime'
       : isLogin
-        ? 'Sign In · Aniraku'
-        : 'Create Account · Aniraku';
+        ? 'Sign In · AlfAnime'
+        : 'Create Account · AlfAnime';
     return () => {
       document.title = previousTitle;
     };
@@ -637,7 +637,7 @@ const Auth = ({ mode }: { mode: 'login' | 'signup' | 'forgot' }) => {
     event.preventDefault();
     setError('');
     if (!email) {
-      setError('Enter the email address associated with your Aniraku account.');
+      setError('Enter the email address associated with your AlfAnime account.');
       return;
     }
     if (!isSupabaseConfigured) {
@@ -664,8 +664,8 @@ const Auth = ({ mode }: { mode: 'login' | 'signup' | 'forgot' }) => {
   const subtitle = isForgot
     ? 'Enter your email and we’ll send you a secure recovery link.'
     : isLogin
-      ? 'Sign in to continue watching on Aniraku.'
-      : 'Join Aniraku to keep your watch history, ratings, and bookmarks in sync.';
+      ? 'Sign in to continue watching on AlfAnime.'
+      : 'Join AlfAnime to keep your watch history, ratings, and bookmarks in sync.';
 
   return (
     <Wrapper id='main'>
@@ -675,11 +675,11 @@ const Auth = ({ mode }: { mode: 'login' | 'signup' | 'forgot' }) => {
         </Back>
         <Panel>
           <Entrance>
-            <Aside aria-label='About Aniraku accounts'>
+            <Aside aria-label='About AlfAnime accounts'>
               <BrandRow>
-                <BrandLogo src={BRAND_LOGO} alt='Aniraku logo' width='52' height='52' />
+                <BrandLogo src={BRAND_LOGO} alt='AlfAnime logo' width='52' height='52' />
                 <BrandNameRow>
-                  <BrandName>Aniraku</BrandName>
+                  <BrandName>AlfAnime</BrandName>
                   <BrandTagline>
                     One account keeps your anime life in sync — history, bookmarks, and ratings travel with you.
                   </BrandTagline>
@@ -734,7 +734,7 @@ const Auth = ({ mode }: { mode: 'login' | 'signup' | 'forgot' }) => {
                   <FontAwesomeIcon icon={faEnvelopeOpenText} aria-hidden='true' />
                   <span>
                     <strong>Recovery link sent</strong><br />
-                    If an Aniraku account exists for <strong>{email}</strong>, a secure password-reset link is on its way.<br />
+                    If an AlfAnime account exists for <strong>{email}</strong>, a secure password-reset link is on its way.<br />
                     The link opens the dedicated new-password screen and can be used once.
                   </span>
                 </Notice>
