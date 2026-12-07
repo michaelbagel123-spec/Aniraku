@@ -18,8 +18,8 @@
  * alpha (rounded-square corners), so it masks cleanly and tints correctly. */
 .app-icon {
   background-color: var(--global-text);
-  -webkit-mask-image: url('../assets/aniraku_logo.webp');
-  mask-image: url('../assets/aniraku_logo.webp');
+  -webkit-mask-image: url('../assets/alfanime-logo.svg');
+  mask-image: url('../assets/alfanime-logo.svg');
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
   -webkit-mask-size: contain;
