@@ -109,8 +109,69 @@ function RouteFallback() {
   );
 }
 
+
+// The homepage is the default entry route, so begin fetching its split chunk
+// as soon as the app module boots (rather than waiting for the first React
+// render to reach the lazy route). Direct links to other routes do not pay
+// for this request.
+if (
+  typeof window !== 'undefined' &&
+  (window.location.pathname === '/' || window.location.pathname === '/home')
+) {
+  void import('./pages/Home').catch(() => undefined);
+}
+
+// Load anime detail/player page code on intent, while the user is hovering,
+// focusing, or pressing an anime link. This keeps first-load bundles small
+// and lets the browser fetch the next route before React navigates to it.
+type PreloadableRoute = 'info' | 'watch';
+const preloadedRouteChunks = new Set<PreloadableRoute>();
+
+function preloadRouteChunk(route: PreloadableRoute): void {
+  if (preloadedRouteChunks.has(route)) return;
+  preloadedRouteChunks.add(route);
+
+  const request =
+    route === 'info' ? import('./pages/Info') : import('./pages/Watch');
+  void request.catch(() => {
+    preloadedRouteChunks.delete(route);
+  });
+}
+
 function App() {
   usePreserveScrollOnReload();
+  useEffect(() => {
+    const preloadOnIntent = (event: Event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const anchor = target.closest('a[href]');
+      if (!(anchor instanceof HTMLAnchorElement)) return;
+
+      let url: URL;
+      try {
+        url = new URL(anchor.href, window.location.href);
+      } catch {
+        return;
+      }
+      if (url.origin !== window.location.origin) return;
+
+      if (/^\\/info\\/\\d+(?:\\/|$)/.test(url.pathname)) {
+        preloadRouteChunk('info');
+      } else if (/^\\/watch\\/\\d+(?:\\/|$)/.test(url.pathname)) {
+        preloadRouteChunk('watch');
+      }
+    };
+
+    document.addEventListener('pointerover', preloadOnIntent, { passive: true });
+    document.addEventListener('pointerdown', preloadOnIntent, { passive: true });
+    document.addEventListener('focusin', preloadOnIntent);
+    return () => {
+      document.removeEventListener('pointerover', preloadOnIntent);
+      document.removeEventListener('pointerdown', preloadOnIntent);
+      document.removeEventListener('focusin', preloadOnIntent);
+    };
+  }, []);
+
   const measurementId = import.meta.env.VITE_GA_MEASUREMENT_ID;
   // Shift+? is owned by useGlobalShortcuts — the hook matches the key (real
   // presses and the Settings row's synthetic window keydown) and dispatches
