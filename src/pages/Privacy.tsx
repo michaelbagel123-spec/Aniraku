@@ -14,9 +14,9 @@ const sections = [
 
 const Privacy = () => {
   useSeo({
-    title: 'Privacy Policy | Aniraku',
+    title: 'Privacy Policy | AlfAnime',
     description:
-      'Privacy policy for Aniraku — what information the client may handle, why it is needed, which parts stay in your browser, and the choices you have.',
+      'Privacy policy for AlfAnime — what information the client may handle, why it is needed, which parts stay in your browser, and the choices you have.',
     canonicalPath: '/privacy',
     jsonLd: breadcrumbLd('Privacy Policy', '/privacy'),
   });
@@ -26,11 +26,11 @@ const Privacy = () => {
       title='Privacy Policy'
       eyebrow='Privacy & data controls'
       revision='August 29, 2026'
-      intro='This policy describes the information Aniraku’s hosted client may handle, why it is needed, which parts stay in your browser, and which parts are processed by providers. It is intentionally specific about the difference between guest use and account-backed sync.'
+      intro='This policy describes the information AlfAnime’s hosted client may handle, why it is needed, which parts stay in your browser, and which parts are processed by providers. It is intentionally specific about the difference between guest use and account-backed sync.'
       sections={sections}
     >
       <h2 id='summary'>1. At a glance</h2>
-      <p>Aniraku is designed to minimize personal data. You can browse metadata and use many discovery features without signing in. An account is needed for cloud-backed history, bookmarks, ratings, comments, profiles, and some sync features. We do not share or sell your personal information with anyone for marketing, advertising, or data-broker purposes. Aniraku is funded by voluntary community support rather than advertising, and we do not use watch history to target or profile users.</p>
+      <p>AlfAnime is designed to minimize personal data. You can browse metadata and use many discovery features without signing in. An account is needed for cloud-backed history, bookmarks, ratings, comments, profiles, and some sync features. We do not share or sell your personal information with anyone for marketing, advertising, or data-broker purposes. AlfAnime is funded by voluntary community support rather than advertising, and we do not use watch history to target or profile users.</p>
 
       <h2 id='data'>2. Data we handle</h2>
       <p>Depending on how you use the product, we may handle:</p>
@@ -40,16 +40,16 @@ const Privacy = () => {
         <li><strong>Community data:</strong> comments, replies, likes, reports, profile content, and moderation records associated with those contributions.</li>
         <li><strong>Browser data:</strong> local bookmarks, local watch history, player preferences, reaction cache, and settings stored in localStorage or similar browser storage when a feature uses it.</li>
         <li><strong>Technical data:</strong> request, error, security, and service-health information processed by the hosting, authentication, analytics, and infrastructure providers used by the project.</li>
-        <li><strong>Network and request data:</strong> when your browser requests AniList metadata directly, AniList may receive your IP address, browser/network information, and the GraphQL query needed to answer the request. Aniraku does not route those AniList metadata requests through a Aniraku server.</li>
+        <li><strong>Network and request data:</strong> when your browser requests AniList metadata directly, AniList may receive your IP address, browser/network information, and the GraphQL query needed to answer the request. AlfAnime does not route those AniList metadata requests through a AlfAnime server.</li>
       </ul>
       <p>Do not put sensitive personal information in a profile, comment, report, or support request. Anime metadata, cover art, descriptions, ratings, and airing data are obtained from third-party sources and are not personal data about you.</p>
 
       <h2 id='use'>3. How we use information</h2>
       <p>We use information to authenticate you, synchronize the features you ask us to synchronize, display your community contributions, prevent abuse, respond to reports, improve reliability, and maintain the security of the service. We use local browser data to make guest playback and browsing convenient; local data does not automatically become cloud data until a feature syncs it.</p>
-      <p>We do not share or sell your personal information with anyone for marketing, advertising, or data-broker purposes. Aniraku is funded by voluntary community support rather than advertising, and we do not intentionally use your watch history to infer sensitive traits. We may disclose information when necessary to provide a requested service through a provider, protect the service and users, investigate abuse, comply with law, or respond to a valid legal process.</p>
+      <p>We do not share or sell your personal information with anyone for marketing, advertising, or data-broker purposes. AlfAnime is funded by voluntary community support rather than advertising, and we do not intentionally use your watch history to infer sensitive traits. We may disclose information when necessary to provide a requested service through a provider, protect the service and users, investigate abuse, comply with law, or respond to a valid legal process.</p>
 
       <h2 id='storage'>4. Storage and third-party providers</h2>
-      <p>Authentication and application data are handled through Supabase services configured by the project. Anime metadata is fetched directly from AniList in the browser and may include the network data described above. Episode availability and selected episode metadata may be requested from Aniraku’s configured API, while TMDB may be used by that service for episode enrichment. Playback providers, external library integrations, hosting, analytics, GIF reactions, and issue-reporting platforms have their own terms and privacy practices. A provider may receive the request data needed to answer a request, but Aniraku should not send your password to an anime metadata, playback, or GIF provider.</p>
+      <p>Authentication and application data are handled through Supabase services configured by the project. Anime metadata is fetched directly from AniList in the browser and may include the network data described above. Episode availability and selected episode metadata may be requested from AlfAnime’s configured API, while TMDB may be used by that service for episode enrichment. Playback providers, external library integrations, hosting, analytics, GIF reactions, and issue-reporting platforms have their own terms and privacy practices. A provider may receive the request data needed to answer a request, but AlfAnime should not send your password to an anime metadata, playback, or GIF provider.</p>
       <p>Security depends on the configuration and availability of those providers, the browser you use, and the project’s deployment. No online system can promise absolute security. Use a unique password and sign out on shared devices.</p>
 
       <h2 id='choices'>5. Your choices</h2>
@@ -58,10 +58,10 @@ const Privacy = () => {
 
       <h2 id='retention'>6. Retention, deletion, and children</h2>
       <p>We retain account, library, and community records for as long as needed to provide the feature, keep the service secure, resolve disputes, comply with law, or maintain legitimate operational records. Browser-only bookmarks, watch history, episode progress, player preferences, NSFW preference, reaction cache, and support-prompt state remain on the device until cleared or removed by the relevant feature. Clearing browser storage does not delete cloud data, and deleting an account does not necessarily erase copies already held by third-party providers or lawful backups.</p>
-      <p>Aniraku is not directed to children under 13, or the higher minimum age required in your jurisdiction. Do not create an account or submit personal information if you do not meet the applicable age requirement. A parent or guardian can contact the project about a child’s information.</p>
+      <p>AlfAnime is not directed to children under 13, or the higher minimum age required in your jurisdiction. Do not create an account or submit personal information if you do not meet the applicable age requirement. A parent or guardian can contact the project about a child’s information.</p>
 
       <h2 id='contact'>7. Contact and changes</h2>
-      <p>For privacy questions or deletion-related clarification, email <a href='mailto:sho.islam0311@proton.me'>sho.islam0311@proton.me</a>. For a technical privacy bug, use the <a href='https://github.com/Aniraku/Aniraku/issues' target='_blank' rel='noreferrer'>private or appropriately redacted project issue path</a>; do not publish account tokens or private records.</p>
+      <p>For privacy questions or deletion-related clarification, email <a href='mailto:sho.islam0311@proton.me'>sho.islam0311@proton.me</a>. For a technical privacy bug, use the <a href='https://github.com/AlfAnime/AlfAnime/issues' target='_blank' rel='noreferrer'>private or appropriately redacted project issue path</a>; do not publish account tokens or private records.</p>
       <p>We may revise this policy when the product, providers, or legal requirements change. The revision date at the top of this page indicates which version you are reading.</p>
     </LegalPage>
   );
