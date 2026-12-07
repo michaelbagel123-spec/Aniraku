@@ -4,7 +4,7 @@ import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import { showToast } from '../components/Toaster';
 
 /**
- * Email-confirmation relay for the Aniraku Android app.
+ * Email-confirmation relay for the AlfAnime Android app.
  *
  * Supabase's confirmation link lands here when the app's deep link is not
  * followed (older installs, browsers, desktop). This page verifies the
@@ -60,15 +60,15 @@ const AuthConfirm: React.FC = () => {
       </h1>
       <p style={{ color: 'var(--global-text-muted-strong)', maxWidth: 480, lineHeight: 1.5 }}>
         {state === 'verifying' && 'One moment — confirming your account with the server.'}
-        {state === 'verified' && 'Your account is confirmed on the server. You can sign in on the web right now, or open the Aniraku app and sign in with your email and password.'}
-        {state === 'error' && 'This confirmation link is invalid or has expired. Open the latest email from Aniraku and try again, or request a new verification email from the app.'}
+        {state === 'verified' && 'Your account is confirmed on the server. You can sign in on the web right now, or open the AlfAnime app and sign in with your email and password.'}
+        {state === 'error' && 'This confirmation link is invalid or has expired. Open the latest email from AlfAnime and try again, or request a new verification email from the app.'}
       </p>
       <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center' }}>
         <button
           onClick={openApp}
           style={{ padding: '12px 22px', borderRadius: 10, background: 'var(--primary-accent)', color: 'var(--global-primary-bg)', fontWeight: 700, border: 'none', cursor: 'pointer' }}
         >
-          Open in the Aniraku app
+          Open in the AlfAnime app
         </button>
         <Link to='/login' style={{ padding: '12px 22px', borderRadius: 10, border: '1px solid var(--global-border-color)', color: 'var(--global-text)', fontWeight: 700, textDecoration: 'none' }}>
           Go to sign in
