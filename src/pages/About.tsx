@@ -108,28 +108,28 @@ function DonateBlock() {
 const sections = [
   {
     title: 'About',
-    title2: "What's Aniraku?",
+    title2: "What's AlfAnime?",
     content: (
       <Paragraph>
-        Aniraku is an anime streaming site where you can watch anime online in HD
+        AlfAnime is an anime streaming site where you can watch anime online in HD
         quality with English subtitles or dubbing. You can also download any
         anime you want without registration.
       </Paragraph>
     ),
   },
   {
-    title2: 'Is Aniraku safe?',
+    title2: 'Is AlfAnime safe?',
     content: (
       <Paragraph>
         Yes. We started this site to improve UX and are committed to keeping our
         users safe. We encourage all our users to notify us if anything looks
-        suspicious. Aniraku serves no pop-up / redirect ads — playback embeds
+        suspicious. AlfAnime serves no pop-up / redirect ads — playback embeds
         run sandboxed with popup blocking.
       </Paragraph>
     ),
   },
   {
-    title2: 'Why Aniraku?',
+    title2: 'Why AlfAnime?',
     content: (
       <>
         <Paragraph>
@@ -170,7 +170,7 @@ const sections = [
           <strong>
             <FaCheckCircle /> Device Compatibility:
           </strong>{' '}
-          Aniraku works seamlessly on both{' '}
+          AlfAnime works seamlessly on both{' '}
           <Keyword>desktop and mobile devices</Keyword>.
         </Paragraph>
         <Paragraph>
@@ -189,7 +189,7 @@ const sections = [
         <Paragraph>
           Hosting, streaming servers and sync all run on paid infrastructure
           with monthly limits — and we are running out soon. If you want
-          Aniraku to stay alive, please consider donating. Every
+          AlfAnime to stay alive, please consider donating. Every
           contribution keeps the episodes playing.
         </Paragraph>
         <DonateBlock />
@@ -202,9 +202,9 @@ function About() {
   // Canonical + social tags via the shared SEO helper (replaces the old
   // document.title-only effect).
   useSeo({
-    title: 'About Aniraku — Open-Source Anime Streaming',
+    title: 'About AlfAnime — Open-Source Anime Streaming',
     description:
-      'What Aniraku is, how it works, and the open-source project behind it. A free anime streaming client powered by AniList metadata.',
+      'What AlfAnime is, how it works, and the open-source project behind it. A free anime streaming client powered by AniList metadata.',
     canonicalPath: '/about',
     jsonLd: breadcrumbLd('About', '/about'),
   });
