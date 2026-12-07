@@ -154,11 +154,11 @@ const Search = () => {
   // re-runs when the ?query= changes, jsonLD/meta replaced in place).
   useSeo({
     title: query
-      ? `Search: ${query} — Anime Results | Aniraku`
-      : 'Search Anime — Browse the Catalog | Aniraku',
+      ? `Search: ${query} — Anime Results | AlfAnime`
+      : 'Search Anime — Browse the Catalog | AlfAnime',
     description: query
-      ? `Search results for "${query}" on Aniraku. Find and watch anime online for free with subtitles and dubs.`
-      : 'Search the Aniraku anime catalog by title, genre, season, and year. Watch anime online for free in HD with subtitles and dubs.',
+      ? `Search results for "${query}" on AlfAnime. Find and watch anime online for free with subtitles and dubs.`
+      : 'Search the AlfAnime anime catalog by title, genre, season, and year. Watch anime online for free in HD with subtitles and dubs.',
     canonicalPath: '/search',
     jsonLd: breadcrumbLd('Search', '/search'),
   });
