@@ -94,9 +94,16 @@ const EpisodeInfoColumn = styled.div`
   gap: 0.5rem;
   padding: 0.75rem;
   color: var(--global-text);
-  background-color: var(--global-div-tr);
-  border: 1px solid var(--global-border-color);
-  border-radius: var(--global-border-radius);
+  background:
+    linear-gradient(135deg, rgb(255 255 255 / 8%), rgb(255 255 255 / 1%) 52%),
+    color-mix(in srgb, var(--global-secondary-bg) 76%, transparent);
+  border: 1px solid color-mix(in srgb, var(--global-text) 17%, transparent);
+  border-radius: 1.15rem;
+  box-shadow:
+    0 16px 38px rgb(0 0 0 / 19%),
+    inset 0 1px 0 rgb(255 255 255 / 10%);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  backdrop-filter: blur(22px) saturate(170%);
   --animation-duration: 0.4s;
   --animation-easing: ease-in-out;
 `;
