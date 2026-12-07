@@ -193,7 +193,7 @@ export const GenreRail: React.FC = () => {
   };
 
   return (
-    <Slider>
+    <Slider className='home-genre-glass'>
       <ScrollButton
         type='button'
         $side='left'
