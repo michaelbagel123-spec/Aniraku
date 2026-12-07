@@ -25,8 +25,9 @@ export const StyledCardGrid = styled.div`
   }
 
   @media (max-width: 450px) {
-    grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
-    gap: 0.8rem;
+    /* Keep anime posters comfortably readable on narrow phones. */
+    grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+    gap: 0.75rem;
   }
 `;
 
