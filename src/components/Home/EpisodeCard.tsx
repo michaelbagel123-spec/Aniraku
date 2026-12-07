@@ -533,7 +533,7 @@ export const EpisodeCard: React.FC = () => {
   if (!hasItems) return null;
 
   return (
-    <Section aria-labelledby='continueWatchingTitle'>
+    <Section className='home-continue-glass' aria-labelledby='continueWatchingTitle'>
       <TitleBlock>
         <Subtitle id='continueWatchingTitle'>Your Watchlist</Subtitle>
         <HeaderLink to='/history'>Watch History</HeaderLink>
