@@ -868,7 +868,7 @@ const WatchNow = styled(Link)`
   ${watchNowCss}
 `;
 
-// main action + caret that opens the list-status menu. In Aniraku the
+// main action + caret that opens the list-status menu. In AlfAnime the
 // bookmark IS the library entry (it carries Watching/Plan to Watch/...),
 // so one split button covers add / change status / remove — no separate
 // favourite. Guest = LS-only; signed-in = LS optimistic + server upsert.
@@ -3129,10 +3129,10 @@ const Info: React.FC = () => {
       : '';
   useSeo({
     title: animeInfo
-      ? `${seoTitle} — Watch ${seoFormat} Online Free | Aniraku`
-      : 'Anime — Aniraku',
+      ? `${seoTitle} — Watch ${seoFormat} Online Free | AlfAnime`
+      : 'Anime — AlfAnime',
     description: animeInfo
-      ? `Watch ${seoTitle} online for free on Aniraku. ${seoFormat}${
+      ? `Watch ${seoTitle} online for free on AlfAnime. ${seoFormat}${
           animeInfo.totalEpisodes
             ? ` · ${animeInfo.totalEpisodes} episodes`
             : ''
@@ -3154,7 +3154,7 @@ const Info: React.FC = () => {
               name: seoTitle,
               url: `${SITE_URL}${seoPath}`,
               description:
-                seoPlot || `Watch ${seoTitle} online for free on Aniraku.`,
+                seoPlot || `Watch ${seoTitle} online for free on AlfAnime.`,
               image: seoImage,
               genre: animeInfo.genres || [],
               startDate: seoDate(animeInfo.startDate),
@@ -3164,12 +3164,12 @@ const Info: React.FC = () => {
               contentRating: 'PG-13',
               provider: {
                 '@type': 'Organization',
-                name: 'Aniraku',
+                name: 'AlfAnime',
                 url: SITE_URL,
               },
               isPartOf: {
                 '@type': 'WebSite',
-                name: 'Aniraku',
+                name: 'AlfAnime',
                 url: SITE_URL,
               },
             },
