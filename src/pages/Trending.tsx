@@ -5,7 +5,7 @@ import { fetchAdvancedSearch } from '../index';
 import CardGrid, { StyledCardGrid } from '../components/Cards/CardGrid';
 import { SkeletonCard } from '../components/Skeletons/Skeletons';
 import { Anime } from '../index';
-// NSFW gate — Aniraku shelf filtering: browse
+// NSFW gate — AlfAnime shelf filtering: browse
 // results run through filterAdult (Hentai-genre rule, default OFF → hidden).
 import { filterAdult, useNsfw } from '../hooks/useNsfw';
 import { useSeo, breadcrumbLd } from '../utils/seo';
@@ -515,9 +515,9 @@ const Trending = () => {
   );
 
   useSeo({
-    title: 'Trending Anime — Most Popular This Season | Aniraku',
+    title: 'Trending Anime — Most Popular This Season | AlfAnime',
     description:
-      'Browse the top trending anime by season and year on Aniraku. Discover the most popular airing, upcoming, and classic titles — watch online free in HD with subtitles and dubs.',
+      'Browse the top trending anime by season and year on AlfAnime. Discover the most popular airing, upcoming, and classic titles — watch online free in HD with subtitles and dubs.',
     canonicalPath: '/trending',
     jsonLd: breadcrumbLd('Trending', '/trending'),
   });
