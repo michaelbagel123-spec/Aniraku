@@ -137,20 +137,29 @@ function preloadRouteChunk(route: PreloadableRoute): void {
   });
 }
 
-// Warm the existing anime-detail cache as soon as the user shows intent to
-// open an anime. Info/Watch already read through fetchAnimeData, so this
-// shares the same cached result rather than issuing a second request.
-const preloadedAnimeData = new Set<string>();
+// Warm anime details when the user shows intent to open an anime. On Watch
+// links, warm the episode list too; the API layer shares that in-flight request
+// with the page, so preloading never creates a duplicate backend call.
+const preloadedAnimeRoutes = new Set<string>();
 
-function preloadAnimeData(animeId: string): void {
-  if (!/^\d+$/.test(animeId) || preloadedAnimeData.has(animeId)) return;
-  preloadedAnimeData.add(animeId);
+function preloadAnimeRouteData(
+  animeId: string,
+  route: PreloadableRoute,
+): void {
+  if (!/^\d+$/.test(animeId)) return;
+  const key = `${route}:${animeId}`;
+  if (preloadedAnimeRoutes.has(key)) return;
+  preloadedAnimeRoutes.add(key);
 
   void import('./hooks/useApi')
-    .then(({ fetchAnimeData }) => fetchAnimeData(animeId))
+    .then(({ fetchAnimeData, fetchAnimeEpisodes }) => {
+      const requests: Promise<unknown>[] = [fetchAnimeData(animeId)];
+      if (route === 'watch') requests.push(fetchAnimeEpisodes(animeId));
+      return Promise.all(requests);
+    })
     .catch(() => {
       // A failed prefetch must not block the normal page request on navigation.
-      preloadedAnimeData.delete(animeId);
+      preloadedAnimeRoutes.delete(key);
     });
 }
 
@@ -178,10 +187,10 @@ function App() {
         Number.isFinite(Number(segments[2]));
       if (hasAnimeId && segments[1] === 'info') {
         preloadRouteChunk('info');
-        preloadAnimeData(segments[2]);
+        preloadAnimeRouteData(segments[2], 'info');
       } else if (hasAnimeId && segments[1] === 'watch') {
         preloadRouteChunk('watch');
-        preloadAnimeData(segments[2]);
+        preloadAnimeRouteData(segments[2], 'watch');
       }
     };
 
