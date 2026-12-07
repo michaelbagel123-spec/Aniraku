@@ -740,7 +740,7 @@ const CardRemoveButton = styled.button`
   }
 `;
 
-/* Bulk-selection checkbox (Aniraku Profile history rows, always-on).
+/* Bulk-selection checkbox (AlfAnime Profile history rows, always-on).
  * Rendered as a sibling of the card Link so ticking it never navigates. */
 const CardSelectBox = styled.input`
   position: absolute;
@@ -821,7 +821,7 @@ const Toast = styled.div`
   transform: translateX(-50%);
 `;
 
-/* Bulk toolbar (Aniraku Profile history tab header row) */
+/* Bulk toolbar (AlfAnime Profile history tab header row) */
 const BulkToolbar = styled.div`
   box-sizing: border-box;
   display: flex;
@@ -903,7 +903,7 @@ const BulkButton = styled.button<{ $danger?: boolean; $armed?: boolean }>`
   }
 `;
 
-/* Page-local undo bar (Aniraku Settings undoSnapshot bar, inline variant) */
+/* Page-local undo bar (AlfAnime Settings undoSnapshot bar, inline variant) */
 const UndoBar = styled.div`
   display: flex;
   align-items: center;
@@ -956,7 +956,7 @@ interface HistoryCardProps {
   episodes: Episode[];
   onRemove: (animeId: string) => void;
   onRemoveEpisode: (animeId: string, episodeNumber: number) => void;
-  /** Bulk-selection state (Aniraku Profile history rows — always-on). */
+  /** Bulk-selection state (AlfAnime Profile history rows — always-on). */
   selected: boolean;
   onToggleSelect: (animeId: string) => void;
 }
@@ -971,7 +971,7 @@ const HistoryCard = ({
 }: HistoryCardProps) => {
   // User-specific / transient route — keep crawlers out so the index
   // stays free of per-account duplicates.
-  useSeo({ title: 'Watch History — Aniraku', noindex: true });
+  useSeo({ title: 'Watch History — AlfAnime', noindex: true });
   const [expanded, setExpanded] = useState(false);
   const handleRemove = (event: MouseEvent<HTMLButtonElement>) => {
     event.preventDefault();
@@ -1122,7 +1122,7 @@ const History = () => {
   const sentinelRef = useRef<HTMLDivElement | null>(null);
   const lockRef = useRef(false);
 
-  // Bulk operations (Aniraku Profile history tab port). Selection lives only
+  // Bulk operations (AlfAnime Profile history tab port). Selection lives only
   // in this component — it resets automatically on route leave/unmount.
   const [selectedIds, setSelectedIds] = useState<ReadonlySet<string>>(
     () => new Set(),
@@ -1137,10 +1137,10 @@ const History = () => {
   const undoTimerRef = useRef<number | null>(null);
   const repushTimerRef = useRef<number | null>(null);
 
-  // Route sets `document.title = 'History · Aniraku'`.
+  // Route sets `document.title = 'History · AlfAnime'`.
   useEffect(() => {
     const previousTitle = document.title;
-    document.title = 'History · Aniraku';
+    document.title = 'History · AlfAnime';
     return () => {
       document.title = previousTitle;
     };
