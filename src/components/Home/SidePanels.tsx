@@ -247,7 +247,7 @@ export const SidePanel: React.FC<{
 
   return (
     <Panel>
-      <PanelWrapper>
+      <PanelWrapper className='home-side-glass'>
         <PanelHeader>
           {icon ?? <IoChevronForward />}
           {title}
