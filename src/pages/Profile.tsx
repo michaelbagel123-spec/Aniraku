@@ -221,7 +221,7 @@ const Loginbutton = styled.div`
   }
 `;
 
-// Aniraku Profile edit card / list sections
+// AlfAnime Profile edit card / list sections
 const EditCard = styled.section`
   width: 100%;
   padding: 24px;
@@ -262,7 +262,7 @@ const ListSection = styled.section`
 `;
 
 // Profile section tabs
-// Aniraku `.profile-tabs` (Profile / Avatars / Bookmarks
+// AlfAnime `.profile-tabs` (Profile / Avatars / Bookmarks
 // / Library; History + Badges stay out of scope — history has its own page),
 // restyled onto our CSS vars.
 const TabBar = styled.nav`
@@ -445,7 +445,7 @@ const GhostLink = styled(Link)`
   text-decoration: none;
 `;
 
-// Result box — Aniraku.
+// Result box — AlfAnime.
 const ResultBox = styled.div<{ $tone: 'ok' | 'error' }>`
   margin-top: 12px;
   padding: 8px 12px;
@@ -460,7 +460,7 @@ const ResultBox = styled.div<{ $tone: 'ok' | 'error' }>`
   line-height: 1.5;
 `;
 
-// Export confirm — Aniraku.
+// Export confirm — AlfAnime.
 const ConfirmBox = styled.div`
   margin-top: 12px;
   padding: 12px 14px;
@@ -834,7 +834,7 @@ interface BookmarkEntry {
   total_episodes?: number | null;
 }
 
-// Tab set (Aniraku; History + Badges stay out
+// Tab set (AlfAnime; History + Badges stay out
 // of scope — history has its own page, badges not in this port). Guests get
 // Profile + Library only: Library shows the account-needed row instead of
 // the import/export rows.
@@ -851,7 +851,7 @@ const TABS: Array<{ id: ProfileTab; label: string; authedOnly?: boolean }> = [
 export const Profile: React.FC = () => {
   // User-specific / transient route — keep crawlers out so the index
   // stays free of per-account duplicates.
-  useSeo({ title: 'Profile — Aniraku', noindex: true });
+  useSeo({ title: 'Profile — AlfAnime', noindex: true });
   const navigate = useNavigate();
   const location = useLocation();
   const auth = useAuth();
@@ -979,9 +979,9 @@ export const Profile: React.FC = () => {
   const resolvedUsername = profile?.username || username || '';
   const resolvedDisplayName = profile?.display_name || profile?.username || 'User';
 
-  // Profile Page Document Title (Aniraku convention: `… · Aniraku`)
+  // Profile Page Document Title (AlfAnime convention: `… · AlfAnime`)
   useEffect(() => {
-    document.title = guest ? 'Profile · Aniraku' : `${resolvedDisplayName} · Profile · Aniraku`;
+    document.title = guest ? 'Profile · AlfAnime' : `${resolvedDisplayName} · Profile · AlfAnime`;
   }, [guest, resolvedDisplayName]);
 
   // Seed the edit form from the loaded profile.
@@ -1273,7 +1273,7 @@ export const Profile: React.FC = () => {
           </BannerSettingsButton>
         </HeaderBar>
 
-        {/* Section tabs (Aniraku Profile.jsx:353-371). Guests only get
+        {/* Section tabs (AlfAnime Profile.jsx:353-371). Guests only get
             Profile + Library — Library renders the account-needed row. */}
         <TabBar role='tablist' aria-label='Profile sections'>
           {TABS.filter((tab) => !tab.authedOnly || !guest).map((tab) => (
@@ -1290,7 +1290,7 @@ export const Profile: React.FC = () => {
           ))}
         </TabBar>
 
-        {/* Status message (Aniraku Profile.jsx:373-377 — global under tabs). */}
+        {/* Status message (AlfAnime Profile.jsx:373-377 — global under tabs). */}
         {message && (
           <SaveMessage $tone={messageTone} role='status'>
             {message}
@@ -1336,7 +1336,7 @@ export const Profile: React.FC = () => {
               <h3>Edit Profile</h3>
               <label style={labelStyle}>Avatar</label>
               <p style={{ ...labelStyle, marginTop: 0 }}>
-                Choose an avatar — community presets from the Aniraku avatar
+                Choose an avatar — community presets from the AlfAnime avatar
                 library.
               </p>
               <div
@@ -1493,16 +1493,16 @@ export const Profile: React.FC = () => {
           </ListSection>
         )}
 
-        {/* Avatars tab (Aniraku Profile.jsx:396-429) — the bucket list is
+        {/* Avatars tab (AlfAnime Profile.jsx:396-429) — the bucket list is
             live (15s poll + storage realtime while the tab is open); select
             saves immediately via updateProfile (Profile.jsx:188-193).
-            No upload control: Aniraku has no avatar upload flow in its
+            No upload control: AlfAnime has no avatar upload flow in its
             source (grep-verified), so none is invented here. */}
         {activeTab === 'avatars' && !guest && (
           <ListSection>
             <h3>Choose an avatar</h3>
             <p style={avatarDescStyle}>
-              Community presets from the Aniraku avatar library.
+              Community presets from the AlfAnime avatar library.
             </p>
             {avatarLibraryReady && avatars.length === 0 ? (
               <EmptyState>
@@ -1540,14 +1540,14 @@ export const Profile: React.FC = () => {
           </ListSection>
         )}
 
-        {/* Library tab — import/export (Aniraku Profile.jsx:554-672); guest
+        {/* Library tab — import/export (AlfAnime Profile.jsx:554-672); guest
             gets the account-needed row (Settings.jsx:644-660 copy). */}
         {activeTab === 'library' &&
           (guest ? (
             <ListSection>
               <h3>Library</h3>
               <p style={{ ...libraryDescStyle, marginBottom: 8 }}>
-                Keep Aniraku in step with your MyAnimeList and AniList
+                Keep AlfAnime in step with your MyAnimeList and AniList
                 libraries. When you finish an episode here, your progress is
                 pushed to every connected service.
               </p>
@@ -1569,8 +1569,8 @@ export const Profile: React.FC = () => {
             <ListSection>
               <h3>Library</h3>
               <p style={libraryDescStyle}>
-                Move your list between Aniraku and your streaming accounts.
-                Import pulls a provider's library into Aniraku — favorites
+                Move your list between AlfAnime and your streaming accounts.
+                Import pulls a provider's library into AlfAnime — favorites
                 with their list statuses (Watching, Plan to Watch,
                 Completed, …), episode progress and scores (progress only
                 advances, existing ratings are kept). Export writes each
@@ -1684,7 +1684,7 @@ export const Profile: React.FC = () => {
                     {confirming && (
                       <ConfirmBox>
                         <p>
-                          Add your Aniraku favorites to your{' '}
+                          Add your AlfAnime favorites to your{' '}
                           {PROVIDER_LABELS[provider]} library, preserving list
                           status, watch progress and scores?
                           Titles that already match are skipped.
