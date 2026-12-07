@@ -1769,10 +1769,10 @@ const WatchInner: React.FC = () => {
   const watchImage = `https://img.anili.st/media/${animeId}`;
   useSeo({
     title: animeInfo
-      ? `Watch ${watchSeoTitle} Episode ${watchEpNum} Online Free — Aniraku`
-      : 'Anime — Aniraku',
+      ? `Watch ${watchSeoTitle} Episode ${watchEpNum} Online Free — AlfAnime`
+      : 'Anime — AlfAnime',
     description: animeInfo
-      ? `Watch ${watchSeoTitle} Episode ${watchEpNum} online for free on Aniraku. Stream in HD with subtitles and dub support.`
+      ? `Watch ${watchSeoTitle} Episode ${watchEpNum} online for free on AlfAnime. Stream in HD with subtitles and dub support.`
       : undefined,
     canonicalPath: seoPathname,
     image: watchImage,
@@ -1783,7 +1783,7 @@ const WatchInner: React.FC = () => {
             '@context': 'https://schema.org',
             '@type': 'VideoObject',
             name: `${watchSeoTitle} — Episode ${watchEpNum}`,
-            description: `Watch ${watchSeoTitle} Episode ${watchEpNum} online on Aniraku. Free anime streaming with subtitles and dub support.`,
+            description: `Watch ${watchSeoTitle} Episode ${watchEpNum} online on AlfAnime. Free anime streaming with subtitles and dub support.`,
             thumbnailUrl: watchImage,
             ...(animeInfo.duration
               ? { duration: `PT${animeInfo.duration}M` }
@@ -1794,7 +1794,7 @@ const WatchInner: React.FC = () => {
             },
             provider: {
               '@type': 'Organization',
-              name: 'Aniraku',
+              name: 'AlfAnime',
               url: SITE_URL,
             },
             isPartOf: {
