@@ -427,10 +427,12 @@ export function readPlayerPreferences(): PlayerPreferences {
         Number(stored.qualityTarget) >= 144 &&
         Number(stored.qualityTarget) <= 4320
           ? Number(stored.qualityTarget)
-          : null,
+          : stored?.qualityMode === 'auto' || stored?.qualityMode === 'adaptive'
+            ? null
+            : 1080,
     };
   } catch {
-    return { volume: 0.7, muted: false, playbackRate: 1, qualityMode: null, qualityTarget: null };
+    return { volume: 0.7, muted: false, playbackRate: 1, qualityMode: null, qualityTarget: 1080 };
   }
 }
 
@@ -1130,6 +1132,29 @@ function getHeightPresentation(height: number) {
   return presentation.rank > 0 ? presentation : { ...presentation, badge: '' };
 }
 
+// Provider sources may expose quality as separate URLs instead of one HLS
+// master. Prefer the highest labeled rendition at or below 1080p; when a
+// provider only offers a higher rendition, choose its lowest available one.
+function getQualityHeight(value: unknown): number {
+  const presentation = getQualityPresentation(value);
+  if (presentation.rank > 0) return presentation.rank;
+  const match = String(value ?? '').match(/(?:^|\\D)(\\d{3,4})p?(?:\\D|$)/i);
+  return match ? Number(match[1]) : 0;
+}
+
+function compareDefaultSourceQuality(a: { quality?: unknown }, b: { quality?: unknown }): number {
+  const aHeight = getQualityHeight(a?.quality);
+  const bHeight = getQualityHeight(b?.quality);
+  if (aHeight === bHeight) return 0;
+  if (!aHeight) return 1;
+  if (!bHeight) return -1;
+
+  const aWithinTarget = aHeight <= 1080;
+  const bWithinTarget = bHeight <= 1080;
+  if (aWithinTarget !== bWithinTarget) return aWithinTarget ? -1 : 1;
+  return aWithinTarget ? bHeight - aHeight : aHeight - bHeight;
+}
+
 // Row labels for the settings panel. Speeds render like the reference
 // player: "0.5 / 0.8 / Normal / 1.3 / 1.5 / 2.0"; quality names collapse
 // provider labels such as "1080P" to the familiar "1080p".
@@ -1541,13 +1566,15 @@ export function Player({
     setResumeTarget(null);
     setResumeCountdown(0);
   }, [clearResumeCountdown]);
-  const sessionQualityTargetRef = useRef<number | null>(null);
+  const playerPreferencesRef = useRef<PlayerPreferences>(
+    readPlayerPreferences(),
+  );
+  const sessionQualityTargetRef = useRef<number | null>(
+    playerPreferencesRef.current.qualityTarget,
+  );
   const subtitleSwitchGenerationRef = useRef(0);
   const subtitlePreferencesRef = useRef<SubtitlePreferences>(
     readSubtitlePreferences(),
-  );
-  const playerPreferencesRef = useRef<PlayerPreferences>(
-    readPlayerPreferences(),
   );
   const skipSegmentsRef = useRef<{
     intro: { start: number; end: number } | null;
@@ -2098,7 +2125,8 @@ export function Player({
           subs: Array.isArray(s.subtitles) ? s.subtitles : [],
           headers: streamHeaders,
           quality: typeof s?.quality === 'string' ? s.quality : undefined,
-        }));
+        }))
+        .sort(compareDefaultSourceQuality);
 
       // Server-picker override: play the selected server's HLS directly
       // (unless that override already errored — then fall through to /stream).
@@ -2146,7 +2174,10 @@ export function Player({
       };
       const playable = sources
         .filter((s: any) => s?.type === 'hls' || s?.verification === 'proxy' || s?.verification === 'direct')
-        .sort((a: any, b: any) => pickRank(b) - pickRank(a));
+        .sort(
+          (a: any, b: any) =>
+            pickRank(b) - pickRank(a) || compareDefaultSourceQuality(a, b),
+        );
       // Record every playable source — a dead first pick advances to the
       // next candidate on media error instead of leaving a black screen.
       candidatesRef.current = playable
@@ -3492,16 +3523,24 @@ export function Player({
                     }
                   }
                   if (deduped.length === 0) return;
+                  const activeCandidate = deduped.find(
+                    (candidate: any) => candidate.url === appliedUrl,
+                  );
+                  const activeSourceQuality = activeCandidate?.quality
+                    ? qualitySettingLabel({
+                        label: getQualityPresentation(activeCandidate.quality).label,
+                      })
+                    : null;
                   const auto = getQualityPresentation('auto');
                   art.setting.update({
                     name: 'quality',
                     width: 232,
                     icon: SETTING_ICON_TUNE,
                     html: 'Quality',
-                    tooltip: forcedQualityLabel ?? 'Auto',
+                    tooltip: forcedQualityLabel ?? activeSourceQuality ?? 'Auto',
                     selector: [
                       {
-                        default: !forcedQualityLabel,
+                        default: !forcedQualityLabel && !activeSourceQuality,
                         html: qualityOptionHtml(auto),
                         value: 'auto',
                       },
@@ -3515,10 +3554,16 @@ export function Player({
                     ],
                     onSelect: (item: any) => {
                       if (String(item.value) === 'auto') {
-                        // Auto = current source, adaptive (single-URL
-                        // sources have nothing to adapt between, so this
-                        // just resets the label).
+                        // Keep the current source, but remember that the user
+                        // explicitly chose Auto instead of the 1080p startup target.
                         forcedQualityLabel = null;
+                        sessionQualityTargetRef.current = null;
+                        playerPreferencesRef.current = {
+                          ...playerPreferencesRef.current,
+                          qualityMode: 'auto',
+                          qualityTarget: null,
+                        };
+                        persistPlayerPreferences(playerPreferencesRef.current);
                         return 'Auto';
                       }
                       const targetUrl = String(item.value).replace(
@@ -3531,6 +3576,14 @@ export function Player({
                       if (!candidate) return forcedQualityLabel ?? 'Auto';
                       applyCandidate(candidate);
                       forcedLevel = null;
+                      const selectedHeight = getQualityHeight(candidate.quality) || null;
+                      sessionQualityTargetRef.current = selectedHeight;
+                      playerPreferencesRef.current = {
+                        ...playerPreferencesRef.current,
+                        qualityMode: 'auto',
+                        qualityTarget: selectedHeight,
+                      };
+                      persistPlayerPreferences(playerPreferencesRef.current);
                       forcedQualityLabel = qualitySettingLabel({
                         label: getQualityPresentation(candidate.quality).label,
                       });
