@@ -155,9 +155,14 @@ function App() {
       }
       if (url.origin !== window.location.origin) return;
 
-      if (/^\\/info\\/\\d+(?:\\/|$)/.test(url.pathname)) {
+      const segments = url.pathname.split('/');
+      const hasAnimeId =
+        segments.length >= 3 &&
+        segments[2].length > 0 &&
+        Number.isFinite(Number(segments[2]));
+      if (hasAnimeId && segments[1] === 'info') {
         preloadRouteChunk('info');
-      } else if (/^\\/watch\\/\\d+(?:\\/|$)/.test(url.pathname)) {
+      } else if (hasAnimeId && segments[1] === 'watch') {
         preloadRouteChunk('watch');
       }
     };
