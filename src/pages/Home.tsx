@@ -23,7 +23,6 @@ import {
 } from '../components/Skeletons/Skeletons';
 import { EpisodeCard } from '../components/Home/EpisodeCard';
 import { GenreRail } from '../components/Home/GenreRail';
-import { HomeBanner } from '../components/Home/HomeBanner';
 import { HomeTabs } from '../components/Home/HomeTabs';
 import { MiniSchedule } from '../components/Home/MiniSchedule';
 import { SidePanel } from '../components/Home/SidePanels';
@@ -494,7 +493,7 @@ const Home = () => {
   return (
     <>
       <VisuallyHidden>AlfAnime - Watch Anime Online Free</VisuallyHidden>
-      <SimpleLayout>
+      <SimpleLayout className='home-liquid'>
         {heroLoading ? (
           <SkeletonSlide />
         ) : (
@@ -507,10 +506,9 @@ const Home = () => {
             available locally — always rendered, reported). */}
         <EpisodeCard />
 
-        <ContentSidebarLayout>
-          <MainContent>
-            <TabsRoot>
-              <HomeBanner />
+        <ContentSidebarLayout className='home-content-glass'>
+          <MainContent className='home-main-glass'>
+            <TabsRoot className='home-tabs-root'>
               <HomeTabs
                 activeTab={activeTab}
                 onTabChange={handleTabChange}
@@ -518,7 +516,7 @@ const Home = () => {
                 onPageChange={setPage}
                 hasNextPage={hasNextPage}
               />
-              <GridSection>
+              <GridSection className='home-anime-grid'>
                 {tabLoading ? (
                   <StyledCardGrid>
                     {Array.from({ length: perPage }, (_, index) => (
@@ -551,7 +549,7 @@ const Home = () => {
             </SideListRow>
           </MainContent>
 
-          <Side>
+          <Side className='home-sidebar-glass'>
             <SidePanel
               title='TOP AIRING'
               animeData={heroList}
