@@ -98,7 +98,7 @@ const Footer = () => {
               data-issub="true"
               style={{ padding: 0, flex: '0 1 auto' }}
             >
-              &copy; 2026 NAMI contributors &middot; AGPL-3.0 &middot; Not
+              &copy; 2026 AlfAnime &middot; AGPL-3.0 &middot; Not
               affiliated with AniList or any studio
             </p>
           </div>
@@ -111,7 +111,7 @@ const Footer = () => {
           </p>
         </div>
 
-        {/* live Sub Footer: verbatim NAMI copyright + version badge +
+        {/* live Sub Footer: verbatim AlfAnime branding + version badge +
             theme buttons (setTheme, not toggle); site-credit line removed
             (delta-2). RESTORED: legal nav + GitHub/issues + TMDB (user's
             later approval). The base stylesheet flips this container to a
