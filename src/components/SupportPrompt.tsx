@@ -101,10 +101,10 @@ const SupportPrompt = () => {
 
   return <Backdrop role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) dismiss() }}>
     <Sheet role="dialog" aria-modal="true" aria-labelledby="support-prompt-title" aria-describedby="support-prompt-copy">
-      <Top><Signal aria-hidden="true"><i /><i /><i /><i /></Signal><span>ANIRAKU / COMMUNITY SUPPORT</span><CloseButton type="button" onClick={dismiss} aria-label="Dismiss support prompt"><FaTimes /></CloseButton></Top>
+      <Top><Signal aria-hidden="true"><i /><i /><i /><i /></Signal><span>ALFANIME / COMMUNITY SUPPORT</span><CloseButton type="button" onClick={dismiss} aria-label="Dismiss support prompt"><FaTimes /></CloseButton></Top>
       <Mark aria-hidden="true"><FaHeart /></Mark>
-      <h2 id="support-prompt-title">Keep Aniraku<br /><em>moving.</em></h2>
-      <p id="support-prompt-copy">If Aniraku has helped you find something to watch, voluntary support funds {SUPPORT_FUNDING_COPY.toLowerCase()}</p>
+      <h2 id="support-prompt-title">Keep AlfAnime<br /><em>moving.</em></h2>
+      <p id="support-prompt-copy">If AlfAnime has helped you find something to watch, voluntary support funds {SUPPORT_FUNDING_COPY.toLowerCase()}</p>
       <PrimaryLink href={PATREON_URL} target="_blank" rel="noreferrer" onClick={dismiss}><span><FaHeart /> SUPPORT ON PATREON</span><FaExternalLinkAlt /></PrimaryLink>
       <BinancePanel>
         <BinanceHeading><span>{BINANCE_PAY_LABEL} · UID</span><b>OPTIONAL</b></BinanceHeading>
