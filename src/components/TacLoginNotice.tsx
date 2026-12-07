@@ -1,7 +1,7 @@
 // TacLoginNotice — one-per-device popup explaining TAC's separate sign-in.
 //
 // Comments are powered by The Anime Community (third-party widget). Its login
-// lives in TAC's own per-browser cookies, so an Aniraku login does NOT carry
+// lives in TAC's own per-browser cookies, so an AlfAnime login does NOT carry
 // over — on a new device the user must sign in to TAC again to post and see
 // their comment history. This notice tells logged-in users that, once.
 //
@@ -150,7 +150,7 @@ export default function TacLoginNotice() {
           <FaComments aria-hidden="true" /> Comments need a separate sign-in
         </Title>
         <Body>
-          You&apos;re logged in to <strong>Aniraku</strong>, but comments are
+          You&apos;re logged in to <strong>AlfAnime</strong>, but comments are
           powered by <strong>The Anime Community</strong> — sign in there once
           on <strong>this device</strong> to post and get your comment history
           back. You&apos;ll need to do it again on any new device.
