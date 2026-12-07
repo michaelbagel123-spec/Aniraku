@@ -323,7 +323,7 @@ export const MiniSchedule: React.FC = () => {
   const visible = dayEntries.slice(0, MAX_ROWS);
 
   return (
-    <Section aria-label='Airing schedule'>
+    <Section className='home-schedule-glass' aria-label='Airing schedule'>
       <TitleBlock>
         <Subtitle>Estimated</Subtitle>
         <HeaderLink to='/schedule'>Airing Schedule</HeaderLink>
