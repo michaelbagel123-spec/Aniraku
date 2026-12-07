@@ -137,6 +137,23 @@ function preloadRouteChunk(route: PreloadableRoute): void {
   });
 }
 
+// Warm the existing anime-detail cache as soon as the user shows intent to
+// open an anime. Info/Watch already read through fetchAnimeData, so this
+// shares the same cached result rather than issuing a second request.
+const preloadedAnimeData = new Set<string>();
+
+function preloadAnimeData(animeId: string): void {
+  if (!/^\d+$/.test(animeId) || preloadedAnimeData.has(animeId)) return;
+  preloadedAnimeData.add(animeId);
+
+  void import('./hooks/useApi')
+    .then(({ fetchAnimeData }) => fetchAnimeData(animeId))
+    .catch(() => {
+      // A failed prefetch must not block the normal page request on navigation.
+      preloadedAnimeData.delete(animeId);
+    });
+}
+
 function App() {
   usePreserveScrollOnReload();
   useEffect(() => {
@@ -161,8 +178,10 @@ function App() {
         Number.isFinite(Number(segments[2]));
       if (hasAnimeId && segments[1] === 'info') {
         preloadRouteChunk('info');
+        preloadAnimeData(segments[2]);
       } else if (hasAnimeId && segments[1] === 'watch') {
         preloadRouteChunk('watch');
+        preloadAnimeData(segments[2]);
       }
     };
 
