@@ -28,7 +28,7 @@ import { HomeTabs } from '../components/Home/HomeTabs';
 import { MiniSchedule } from '../components/Home/MiniSchedule';
 import { SidePanel } from '../components/Home/SidePanels';
 
-import { useSeo } from '../utils/seo';
+import { SITE_URL, useSeo } from '../utils/seo';
 // NSFW gate: every browse row and the hero carousel run through filterAdult
 // (Hentai-genre rule, default OFF → hidden). Sync payloads stay unfiltered.
 import { filterAdult, useNsfw } from '../hooks/useNsfw';
@@ -404,20 +404,20 @@ const Home = () => {
   }, [activeTab, page, perPage]);
 
   useSeo({
-    title: 'Aniraku — Free Anime Streaming | Watch Sub & Dub Online',
+    title: 'AlfAnime — Free Anime Streaming | Watch Sub & Dub Online',
     description:
-      'Watch anime online for free on Aniraku. Stream the latest anime episodes in HD with subtitles and dubs. Browse top airing, most popular, and trending anime series and movies.',
+      'Watch anime online for free on AlfAnime. Stream the latest anime episodes in HD with subtitles and dubs. Browse top airing, most popular, and trending anime series and movies.',
     canonicalPath: '/',
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'WebPage',
-      name: 'Aniraku — Free Anime Streaming | Watch Sub & Dub Online',
-      url: 'https://www.aniraku.tech/',
+      name: 'AlfAnime — Free Anime Streaming | Watch Sub & Dub Online',
+      url: '`${SITE_URL}/`',
       inLanguage: 'en-US',
       isPartOf: {
         '@type': 'WebSite',
-        name: 'Aniraku',
-        url: 'https://www.aniraku.tech',
+        name: 'AlfAnime',
+        url: 'SITE_URL',
       },
     },
   });
@@ -493,7 +493,7 @@ const Home = () => {
 
   return (
     <>
-      <VisuallyHidden>Aniraku - Watch Anime Online Free</VisuallyHidden>
+      <VisuallyHidden>AlfAnime - Watch Anime Online Free</VisuallyHidden>
       <SimpleLayout>
         {heroLoading ? (
           <SkeletonSlide />
