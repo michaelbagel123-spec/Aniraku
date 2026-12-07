@@ -445,6 +445,8 @@ const advancedSearchCache = createCache('Advanced Search v2');
 const animeDataCache = createCache('Data v2');
 const animeInfoCache = createCache('Info v2');
 const animeEpisodesCache = createCache('Episodes v2');
+// Share an episode-list request between intent preloading and the Watch page.
+const animeEpisodesInflight = new Map<string, Promise<any[]>>();
 const anirakuStreamCache = createCache('Aniraku Stream v2');
 const anirakuServersCache = createCache('Aniraku Servers v2');
 
@@ -735,35 +737,52 @@ export async function fetchAnimeEpisodes(
   const cacheKey = generateCacheKey('animeEpisodes', animeId);
   const cached = animeEpisodesCache.get(cacheKey);
   if (cached) return cached;
+
+  // If route intent already started this request, the Watch page waits on
+  // the same promise instead of sending a duplicate backend request.
+  const pending = animeEpisodesInflight.get(cacheKey);
+  if (pending) return pending;
+
   const url = `${ANIRAKU_BASE}/api/v1/anime/${encodeURIComponent(animeId)}/episodes`;
-  // Retry timeouts/network errors with backoff — a slow scrape is normal,
-  // not a dead end. 4xx (except 429) is definitive; retrying can't help.
-  const retryDelaysMs = [0, 3000, 8000];
-  let lastError: unknown;
-  for (const delay of retryDelaysMs) {
-    if (delay) await new Promise((resolve) => setTimeout(resolve, delay));
-    try {
-      const { data } = await episodesAxios.get(url);
-      const list = Array.isArray(data?.episodes) ? data.episodes : [];
-      const mapped = list.map((ep: any) => ({
-        id: `${animeId}-episode-${ep?.number}`,
-        number: ep?.number,
-        title: ep?.title ?? `Episode ${ep?.number}`,
-        description: ep?.description ?? null,
-        image: ep?.thumbnail ?? '',
-        imageHash: '',
-        airDate: ep?.airdate ?? ep?.airedAt ?? null,
-      }));
-      animeEpisodesCache.set(cacheKey, mapped);
-      return mapped;
-    } catch (err) {
-      lastError = err;
-      const status = (err as { response?: { status?: number } })?.response
-        ?.status;
-      if (status && status >= 400 && status < 500 && status !== 429) throw err;
+  const request = (async () => {
+    // Retry timeouts/network errors with backoff — a slow scrape is normal,
+    // not a dead end. 4xx (except 429) is definitive; retrying can't help.
+    const retryDelaysMs = [0, 3000, 8000];
+    let lastError: unknown;
+    for (const delay of retryDelaysMs) {
+      if (delay) await new Promise((resolve) => setTimeout(resolve, delay));
+      try {
+        const { data } = await episodesAxios.get(url);
+        const list = Array.isArray(data?.episodes) ? data.episodes : [];
+        const mapped = list.map((ep: any) => ({
+          id: `${animeId}-episode-${ep?.number}`,
+          number: ep?.number,
+          title: ep?.title ?? `Episode ${ep?.number}`,
+          description: ep?.description ?? null,
+          image: ep?.thumbnail ?? '',
+          imageHash: '',
+          airDate: ep?.airdate ?? ep?.airedAt ?? null,
+        }));
+        animeEpisodesCache.set(cacheKey, mapped);
+        return mapped;
+      } catch (err) {
+        lastError = err;
+        const status = (err as { response?: { status?: number } })?.response
+          ?.status;
+        if (status && status >= 400 && status < 500 && status !== 429) throw err;
+      }
+    }
+    throw lastError;
+  })();
+
+  animeEpisodesInflight.set(cacheKey, request);
+  try {
+    return await request;
+  } finally {
+    if (animeEpisodesInflight.get(cacheKey) === request) {
+      animeEpisodesInflight.delete(cacheKey);
     }
   }
-  throw lastError;
 }
 
 // Streaming via Aniraku Backend (NEW — numeric AniList IDs)
