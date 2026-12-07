@@ -35,6 +35,7 @@ import {
   PROVIDER_LABELS,
 } from '../lib/sync';
 import { showToast } from '../components/Toaster';
+import { addOfficialTmsSource } from '../lib/officialTms';
 // Unreleased-title/episode fallback copy.
 import {
   UNRELEASED_ANIME_MESSAGE,
@@ -1013,7 +1014,7 @@ const WatchInner: React.FC = () => {
 
         const first = await firstPromise;
         if (!cancelled && Array.isArray(first)) {
-          const clean = sanitizeServers(first);
+          const clean = addOfficialTmsSource(sanitizeServers(first), String(animeId), ep, language);
           if (language === 'dub') {
             setServersDub(clean);
             observedDub = clean.length > 0;
@@ -1024,7 +1025,7 @@ const WatchInner: React.FC = () => {
         }
         const second = await secondPromise;
         if (!cancelled && Array.isArray(second)) {
-          const clean = sanitizeServers(second);
+          const clean = addOfficialTmsSource(sanitizeServers(second), String(animeId), ep, other);
           if (other === 'dub') {
             setServersDub(clean);
             observedDub = clean.length > 0;
@@ -1146,6 +1147,7 @@ const WatchInner: React.FC = () => {
       return;
     }
     const first =
+      list.find((s: any) => s?.name === 'TMS Official') ??
       list.find((s: any) => !serverIsEmbed(s) && s?.name) ??
       list.find((s: any) => s?.name);
     if (first?.name) {
