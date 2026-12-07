@@ -1,6 +1,6 @@
-# NAMI
+# AlfAnime
 
-NAMI is an anime discovery and viewing website built with React and Vite.
+AlfAnime is an anime discovery and viewing website built with React and Vite.
 
 ## What it includes
 
@@ -11,11 +11,11 @@ NAMI is an anime discovery and viewing website built with React and Vite.
 
 ## Deployment
 
-The frontend is deployed on Vercel. Public anime metadata and episode metadata are routed through the NAMI backend hosted on Render:
+The frontend is deployed on Vercel. Public anime metadata and episode metadata are routed through the AlfAnime backend hosted on Render:
 
 `https://nami-backend-4k19.onrender.com`
 
-The Vercel rewrites intentionally expose the public metadata routes only. Playback integrations must be connected to sources that NAMI is authorized to stream or embed.
+The Vercel rewrites intentionally expose the public metadata routes only. Playback integrations must be connected to sources that AlfAnime is authorized to stream or embed.
 
 ## Local development
 
@@ -38,4 +38,4 @@ React, Vite, TypeScript, AniList GraphQL, HLS.js, Artplayer and styled-component
 
 ## License
 
-This repository is based on the upstream Aniraku project and retains its AGPL-3.0 license. See [LICENSE](./LICENSE) for the full terms.
+This repository is based on the upstream AlfAnime project and retains its AGPL-3.0 license. See [LICENSE](./LICENSE) for the full terms.
