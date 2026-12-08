@@ -2,7 +2,6 @@ import { FC, useEffect, useMemo, useRef, useState } from 'react';
 import styled from 'styled-components';
 import { Link } from 'react-router-dom';
 import { IoChevronBack, IoChevronForward } from 'react-icons/io5';
-import { MdInfoOutline } from 'react-icons/md';
 import { FaRegCirclePlay, FaRegClock, FaStar } from 'react-icons/fa6';
 import { TbCards } from 'react-icons/tb';
 import { Swiper, SwiperSlide, useSwiperSlide } from 'swiper/react';
@@ -12,7 +11,7 @@ import 'swiper/swiper-bundle.css';
 import type { Anime } from '../../hooks/animeInterface';
 import { resolveDisplayTitle } from '../../lib/displayLanguage';
 import { useTitleLogo } from '../../lib/titleLogo';
-import { infoPathFor, watchPathFor } from '../../utils/animePaths';
+import { watchPathFor } from '../../utils/animePaths';
 
 // Hero carousel — fade crossfade swiper with the action
 // buttons, airing badge and ‹ n / N › pager rendered outside the swiper.
@@ -543,16 +542,7 @@ export const HomeCarousel: FC<HomeCarouselProps> = ({ data = [] }) => {
 
       {active && (
         <ActionButtons>
-          <ActionButton
-            to={infoPathFor(active)}
-            title={`Details ${resolveDisplayTitle(active.title)}`}
-          >
-            <MdInfoOutline size={20} />
-            <span>DETAILS</span>
-          </ActionButton>
-          {/* Explicit Watch-labeled affordance keeps a watch destination —
-              now slug-bearing per the shared helper (live's hero has no
-              WATCH NOW string at all; see report corpus finding). */}
+          {/* Anime opens the player directly; keep one clear action. */}
           <ActionButton
             to={watchPathFor(active)}
             title={`Watch ${resolveDisplayTitle(active.title)}`}

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import styled from 'styled-components';
 import { Link } from 'react-router-dom';
 import { Relation } from '../../index';
-import { infoPathFor } from '../../utils/animePaths';
+import { watchPathFor } from '../../utils/animePaths';
 import { resolveDisplayTitle } from '../../lib/displayLanguage';
 
 const CompactGrid = styled.div`
@@ -98,7 +98,7 @@ export const RelationsCompact: React.FC<{ relations: Relation[] }> = ({
         {visible.map((relation) => (
         <Row
           key={relation.id}
-          to={infoPathFor(relation)}
+          to={watchPathFor(relation)}
           title={`${relation.relationType} — ${resolveDisplayTitle(relation.title)}`}
         >
           <Thumb

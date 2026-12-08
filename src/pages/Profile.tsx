@@ -49,7 +49,7 @@ import {
 import { normalizeListStatus, LIST_STATUSES, LIST_STATUS_LABELS, type ListStatus } from '../lib/listStatus';
 import ProviderIcon from '../components/ProviderIcon';
 import { showToast } from '../components/Toaster';
-import { infoPathFor } from '../utils/animePaths';
+import { watchPathFor } from '../utils/animePaths';
 
 // Same as the.vh helper (visually hidden heading)
 const VisuallyHidden = styled.h1`
@@ -1474,7 +1474,7 @@ export const Profile: React.FC = () => {
                       return (
                         <BookmarkCard
                           key={String(b.id)}
-                          to={infoPathFor({
+                          to={watchPathFor({
                             id: b.id,
                             title: { romaji: b.title || undefined },
                           })}

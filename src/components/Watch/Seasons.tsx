@@ -2,7 +2,7 @@ import React from 'react';
 import styled from 'styled-components';
 import { Link } from 'react-router-dom';
 import type { Relation } from '../../hooks/animeInterface';
-import { infoPathFor } from '../../utils/animePaths';
+import { watchPathFor } from '../../utils/animePaths';
 import { filterAdult, useNsfw } from '../../hooks/useNsfw';
 import { resolveDisplayTitle } from '../../lib/displayLanguage';
 import { FaFilm } from 'react-icons/fa';
@@ -151,7 +151,7 @@ export const Seasons: React.FC<{ relations: Relation[] }> = ({ relations }) => {
           return (
             <SeasonCard
               key={relation.id}
-              to={infoPathFor(relation)}
+              to={watchPathFor(relation)}
               title={`Watch ${label}`}
               aria-label={`Watch ${label}`}
             >
