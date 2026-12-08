@@ -527,6 +527,8 @@ export const HomeCarousel: FC<HomeCarouselProps> = ({ data = [] }) => {
                   src={src}
                   alt={name}
                   loading={idx === 0 ? 'eager' : 'lazy'}
+                  decoding='async'
+                  fetchPriority={idx === 0 ? 'high' : 'auto'}
                   onLoad={() => setLoaded(true)}
                   style={{ opacity: loaded ? 1 : 0 }}
                 />
