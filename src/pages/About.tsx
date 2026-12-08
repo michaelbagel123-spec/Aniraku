@@ -97,9 +97,9 @@ function DonateBlock() {
         Patreon? <DonateLink href={PATREON_URL} target='_blank' rel='noreferrer'>Support us there</DonateLink>.
       </Paragraph>
       <Paragraph style={{ marginBottom: 0 }}>
-        Want an anime added to the library? Mail us at{' '}
+        Have a suggestion or spotted incorrect anime information? Email us at{' '}
         <DonateLink href='mailto:sho.islam0311@proton.me'>sho.islam0311@proton.me</DonateLink>{' '}
-        and we will add it.
+        and we will take a look.
       </Paragraph>
     </DonateCard>
   );
@@ -111,9 +111,11 @@ const sections = [
     title2: "What's AlfAnime?",
     content: (
       <Paragraph>
-        AlfAnime is an anime streaming site where you can watch anime online in HD
-        quality with English subtitles or dubbing. You can also download any
-        anime you want without registration.
+        AlfAnime is a free, open-source anime discovery and playback website.
+        It uses AniList for titles, artwork, descriptions, scores, genres and
+        airing schedules. Video playback comes from third-party sources when
+        available, so subtitle and dub options, resolution and availability can
+        vary by title, episode and source.
       </Paragraph>
     ),
   },
@@ -121,10 +123,10 @@ const sections = [
     title2: 'Is AlfAnime safe?',
     content: (
       <Paragraph>
-        Yes. We started this site to improve UX and are committed to keeping our
-        users safe. We encourage all our users to notify us if anything looks
-        suspicious. AlfAnime serves no pop-up / redirect ads — playback embeds
-        run sandboxed with popup blocking.
+        AlfAnime does not intentionally run pop-up or redirect advertising.
+        Some playback options use external providers, whose availability and
+        behaviour we cannot control. Please let us know if you notice anything
+        suspicious.
       </Paragraph>
     ),
   },
@@ -136,29 +138,30 @@ const sections = [
           <strong>
             <FaCheckCircle /> Content Library:
           </strong>{' '}
-          We have a vast collection of both old and new anime, making us one of
-          the largest anime libraries on the web.
+          Browse anime across seasons, genres and decades using catalog
+          metadata from AniList.
         </Paragraph>
         <Paragraph>
           <strong>
             <FaCheckCircle /> Streaming Experience:
           </strong>{' '}
-          Enjoy <Keyword>fast and reliable</Keyword> streaming with our{' '}
-          <Keyword>top-of-the-line servers</Keyword>.
+          The player offers source and quality controls where the selected
+          playback provider supports them. Playback speed and reliability depend
+          on that provider and your internet connection.
         </Paragraph>
         <Paragraph>
           <strong>
             <FaCheckCircle /> Quality/Resolution:
           </strong>{' '}
-          Our videos are available in <Keyword>high resolution</Keyword>, and we
-          offer quality settings to suit your internet speed.
+          Available resolutions depend on the selected source and may differ
+          between episodes.
         </Paragraph>
         <Paragraph>
           <strong>
             <FaCheckCircle /> Frequent Updates:
           </strong>{' '}
-          Our content is updated hourly to provide you with the{' '}
-          <Keyword>latest releases</Keyword>.
+          Catalog and airing metadata refresh as the upstream data changes.
+          Playback sources can update independently.
         </Paragraph>
         <Paragraph>
           <strong>
@@ -170,14 +173,15 @@ const sections = [
           <strong>
             <FaCheckCircle /> Device Compatibility:
           </strong>{' '}
-          AlfAnime works seamlessly on both{' '}
-          <Keyword>desktop and mobile devices</Keyword>.
+          AlfAnime is designed for modern browsers on desktop and mobile
+          devices.
         </Paragraph>
         <Paragraph>
           <strong>
             <FaCheckCircle /> Community:
           </strong>{' '}
-          Join our active <Keyword>community of anime lovers</Keyword>.
+          Create a profile, rate titles, leave comments and follow updates
+          from the AlfAnime community.
         </Paragraph>
       </>
     ),
@@ -187,10 +191,10 @@ const sections = [
     content: (
       <>
         <Paragraph>
-          Hosting, streaming servers and sync all run on paid infrastructure
-          with monthly limits — and we are running out soon. If you want
-          AlfAnime to stay alive, please consider donating. Every
-          contribution keeps the episodes playing.
+          Hosting, backend services and ongoing development have real costs.
+          If you would like to help keep AlfAnime maintained, please consider
+          donating. Every contribution helps support the services behind the
+          site.
         </Paragraph>
         <DonateBlock />
       </>
@@ -204,7 +208,7 @@ function About() {
   useSeo({
     title: 'About AlfAnime — Open-Source Anime Streaming',
     description:
-      'What AlfAnime is, how it works, and the open-source project behind it. A free anime streaming client powered by AniList metadata.',
+      'What AlfAnime is, how it works, and the open-source project behind it. A free anime discovery and playback client powered by AniList metadata.',
     canonicalPath: '/about',
     jsonLd: breadcrumbLd('About', '/about'),
   });
