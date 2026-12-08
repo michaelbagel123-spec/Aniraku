@@ -32,7 +32,7 @@ const FAQS: FaqItem[] = [
     id: 'what-is-aniraku',
     question: 'What is AlfAnime?',
     answer:
-      'AlfAnime is a free, open-source anime streaming website where you can watch subtitled and dubbed (sub and dub) anime online in HD. It uses AniList for titles, cover art, scores and airing schedules, and its client source code is public on GitHub under the GNU AGPL-3.0 license.',
+      'AlfAnime is a free, open-source anime discovery and playback website. It uses AniList for titles, cover art, scores and airing schedules, and connects to third-party video sources when available. Playback options, languages and quality depend on the title, episode and source. Its client source code is public on GitHub under the GNU AGPL-3.0 license.',
   },
   {
     id: 'is-aniraku-free',
