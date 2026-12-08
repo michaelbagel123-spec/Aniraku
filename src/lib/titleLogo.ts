@@ -168,13 +168,18 @@ function onStorageEvent(e: StorageEvent): void {
 }
 
 /** Logo URL for one AniList id (null while unknown — fires the fetch). */
-export function useTitleLogo(animeId: string): string | null {
+export function useTitleLogo(
+  animeId: string,
+  enabled = true,
+): string | null {
   const id = String(animeId || '');
   return useSyncExternalStore(
     subscribe,
     () => {
       if (!id) return null;
-      void ensureTitleLogo(id);
+      // Only request artwork when its carousel slide becomes active.
+      // Cached logos remain instantly available for previously visited titles.
+      if (enabled) void ensureTitleLogo(id);
       return getTitleLogo(id);
     },
     () => null,
