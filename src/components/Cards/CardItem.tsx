@@ -12,7 +12,7 @@ import { MdRecordVoiceOver } from 'react-icons/md';
 import type { Anime } from '../../hooks/animeInterface';
 import { SkeletonBox } from '../Skeletons/Skeletons';
 import PosterBadges from './PosterBadges';
-import { infoPathFor } from '../../utils/animePaths';
+import { watchPathFor } from '../../utils/animePaths';
 import { resolveDisplayTitle } from '../../lib/displayLanguage';
 import { useBookmarks } from '../../hooks/useBookmarks';
 // Whole-anime sub/dub counts: the backend's fast /track endpoint cached
@@ -159,7 +159,7 @@ const CardItem: React.FC<CardItemProps> = ({ anime }) => {
   return (
     <div className='cardItem' ref={rootRef}>
       <Link
-        to={infoPathFor(anime)}
+        to={watchPathFor(anime)}
         className='card'
         aria-label={`Play ${displayTitle}`}
         style={hoverColor}
