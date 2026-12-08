@@ -151,7 +151,7 @@ const preloadedAnimeRoutes = new Set<string>();
 
 function preloadAnimeRouteData(animeId: string): void {
   if (!/^\d+$/.test(animeId)) return;
-  const key = `${route}:${animeId}`;
+  const key = `watch:${animeId}`;
   if (preloadedAnimeRoutes.has(key)) return;
   preloadedAnimeRoutes.add(key);
 
