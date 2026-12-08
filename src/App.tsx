@@ -5,6 +5,7 @@ import {
   Navigate,
   useLocation,
   useNavigate,
+  useParams,
 } from 'react-router-dom';
 import { Suspense, useEffect } from 'react';
 import { lazyRetry as lazy } from './utils/lazyRetry';
@@ -52,7 +53,6 @@ const Search = lazy(() => import('./pages/Search'));
 const Trending = lazy(() => import('./pages/Trending'));
 const Schedule = lazy(() => import('./pages/Schedule'));
 const History = lazy(() => import('./pages/History'));
-const Info = lazy(() => import('./pages/Info'));
 const Watch = lazy(() => import('./pages/Watch'));
 const ProfilePage = lazy(() => import('./pages/Profile'));
 
@@ -76,6 +76,14 @@ const Faq = lazy(() => import('./pages/Faq'));
 // MAL/AniList OAuth landing page (Aniraku port;
 // providers redirect to /sync/callback with ?code=&state=).
 const SyncCallback = lazy(() => import('./pages/SyncCallback'));
+
+function InfoRedirect() {
+  const { animeId, slug } = useParams();
+  const destination = animeId
+    ? `/watch/${animeId}${slug ? `/${slug}` : ''}`
+    : '/';
+  return <Navigate to={destination} replace />;
+}
 
 function RouteFallback() {
   return (
@@ -123,15 +131,14 @@ if (
 // Load anime detail/player page code on intent, while the user is hovering,
 // focusing, or pressing an anime link. This keeps first-load bundles small
 // and lets the browser fetch the next route before React navigates to it.
-type PreloadableRoute = 'info' | 'watch';
+type PreloadableRoute = 'watch';
 const preloadedRouteChunks = new Set<PreloadableRoute>();
 
 function preloadRouteChunk(route: PreloadableRoute): void {
   if (preloadedRouteChunks.has(route)) return;
   preloadedRouteChunks.add(route);
 
-  const request =
-    route === 'info' ? import('./pages/Info') : import('./pages/Watch');
+  const request = import('./pages/Watch');
   void request.catch(() => {
     preloadedRouteChunks.delete(route);
   });
@@ -142,10 +149,7 @@ function preloadRouteChunk(route: PreloadableRoute): void {
 // with the page, so preloading never creates a duplicate backend call.
 const preloadedAnimeRoutes = new Set<string>();
 
-function preloadAnimeRouteData(
-  animeId: string,
-  route: PreloadableRoute,
-): void {
+function preloadAnimeRouteData(animeId: string): void {
   if (!/^\d+$/.test(animeId)) return;
   const key = `${route}:${animeId}`;
   if (preloadedAnimeRoutes.has(key)) return;
@@ -153,9 +157,10 @@ function preloadAnimeRouteData(
 
   void import('./hooks/useApi')
     .then(({ fetchAnimeData, fetchAnimeEpisodes }) => {
-      const requests: Promise<unknown>[] = [fetchAnimeData(animeId)];
-      if (route === 'watch') requests.push(fetchAnimeEpisodes(animeId));
-      return Promise.all(requests);
+      return Promise.all([
+        fetchAnimeData(animeId),
+        fetchAnimeEpisodes(animeId),
+      ]);
     })
     .catch(() => {
       // A failed prefetch must not block the normal page request on navigation.
@@ -185,12 +190,12 @@ function App() {
         segments.length >= 3 &&
         segments[2].length > 0 &&
         Number.isFinite(Number(segments[2]));
-      if (hasAnimeId && segments[1] === 'info') {
-        preloadRouteChunk('info');
-        preloadAnimeRouteData(segments[2], 'info');
-      } else if (hasAnimeId && segments[1] === 'watch') {
+      if (
+        hasAnimeId &&
+        (segments[1] === 'info' || segments[1] === 'watch')
+      ) {
         preloadRouteChunk('watch');
-        preloadAnimeRouteData(segments[2], 'watch');
+        preloadAnimeRouteData(segments[2]);
       }
     };
 
@@ -297,8 +302,8 @@ function App() {
                   <Route path='/schedule' element={<Schedule />} />
                   {/* the live site 1:1: dedicated watch-history route */}
                   <Route path='/history' element={<History />} />
-                  <Route path='/info/:animeId' element={<Info />} />
-                  <Route path='/info/:animeId/:slug' element={<Info />} />
+                  <Route path='/info/:animeId' element={<InfoRedirect />} />
+                  <Route path='/info/:animeId/:slug' element={<InfoRedirect />} />
                   <Route path='/watch/:animeId' element={<Watch />} />
                   {/* live 2-segment scheme: /watch/{id}/{slug} with episode
                       in ?ep=N (Watch reads the query first, legacy params as
