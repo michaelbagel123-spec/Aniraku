@@ -175,8 +175,6 @@ const TAB_FETCHERS: Record<
   topRated: (page, perPage) => fetchTopAnime(page, perPage),
 };
 
-const TAB_KEYS = ['newest', 'popular', 'topRated'];
-const TAB_TTL = 900000; // live tab cache window: 15 minutes
 
 // Below-fold rails + background loops never block first paint: idle
 // first, 2.5s fallback (devices without rIC), cancelled on unmount.
@@ -248,23 +246,8 @@ const Home = () => {
   // NSFW: rows are filtered at render derivation.
   const { nsfwEnabled } = useNsfw();
 
-  const [activeTab, setActiveTab] = useState<string>(() => {
-    try {
-      const saved = localStorage.getItem('home tab');
-      if (saved) {
-        const { tab, timestamp } = JSON.parse(saved);
-        if (
-          TAB_KEYS.includes(tab) &&
-          Date.now() - timestamp < TAB_TTL
-        ) {
-          return tab;
-        }
-      }
-    } catch {
-      /* ignore corrupt entry */
-    }
-    return 'newest';
-  });
+  // Always open the homepage on Popular; the other tabs remain selectable.
+  const [activeTab, setActiveTab] = useState<string>('popular');
   const [page, setPage] = useState(1);
   const [hasNextPage, setHasNextPage] = useState(false);
 
@@ -445,13 +428,6 @@ const Home = () => {
     if (tabError)
       console.error('Failed to load anime list', 'Please try again later.');
   }, [tabError]);
-
-  useEffect(() => {
-    localStorage.setItem(
-      'home tab',
-      JSON.stringify({ tab: activeTab, timestamp: Date.now() }),
-    );
-  }, [activeTab]);
 
   const handleTabChange = useCallback((tab: string) => {
     setActiveTab(tab);
