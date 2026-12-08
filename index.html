@@ -61,10 +61,12 @@
     <link rel="dns-prefetch" href="https://api.aniskip.com" />
     <link rel="dns-prefetch" href="https://s4.anilist.co" />
     <link rel="preconnect" href="https://s4.anilist.co" crossorigin />
+    <!-- These artwork hosts are only needed on specific content pages.
+         Resolve DNS early without opening idle TLS connections on Home. -->
     <link rel="dns-prefetch" href="https://image.tmdb.org" />
+    <!-- The active homepage hero may use TMDB-hosted title artwork. -->
     <link rel="preconnect" href="https://image.tmdb.org" crossorigin />
     <link rel="dns-prefetch" href="https://artworks.thetvdb.com" />
-    <link rel="preconnect" href="https://artworks.thetvdb.com" crossorigin />
     <!-- Fonts: Rubik is the only family actually used (the Agbalumo/Orbitron
          tokens are defined but never referenced — they were 4 dead font
          downloads). The stylesheet loads ASYNC via a tiny inline loader so
@@ -163,7 +165,7 @@
       {
         "prefetch": [
           {
-            "where": { "href_matches": ["/info/*", "/watch/*"] },
+            "where": { "href_matches": ["/watch/*"] },
             "eagerness": "moderate"
           }
         ]

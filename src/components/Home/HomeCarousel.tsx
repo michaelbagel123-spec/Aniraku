@@ -363,7 +363,7 @@ const SlideDetails: FC<{ anime: Anime }> = ({ anime }) => {
   const slide = useSwiperSlide();
   // Title wordmark (backend /logo endpoint, AniZip fallback — lib/titleLogo)
   // falls back to the gradient text title when the artwork is missing.
-  const clearlogo = useTitleLogo(anime.id);
+  const clearlogo = useTitleLogo(anime.id, Boolean(slide?.isActive));
   const [logoFailed, setLogoFailed] = useState(false);
   useEffect(() => setLogoFailed(false), [clearlogo]);
   const showLogo = !!clearlogo && !logoFailed;
@@ -527,6 +527,8 @@ export const HomeCarousel: FC<HomeCarouselProps> = ({ data = [] }) => {
                   src={src}
                   alt={name}
                   loading={idx === 0 ? 'eager' : 'lazy'}
+                  decoding='async'
+                  fetchPriority={idx === 0 ? 'high' : 'auto'}
                   onLoad={() => setLoaded(true)}
                   style={{ opacity: loaded ? 1 : 0 }}
                 />
