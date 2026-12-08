@@ -257,6 +257,8 @@ export const MiniSchedule: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [hovered, setHovered] = useState<number | null>(null);
   const selectedRef = useRef<HTMLParagraphElement>(null);
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [nearViewport, setNearViewport] = useState(false);
 
   // Week starts Sunday.
   const weekDays = useMemo(() => {
@@ -275,8 +277,31 @@ export const MiniSchedule: React.FC = () => {
     selectedRef.current?.scrollIntoView({ block: 'nearest', inline: 'center' });
   }, [selectedDay]);
 
-  // Fetch each day locally (same output as a week-fetch).
+  // This widget sits below the primary homepage content. Wait until it is
+  // near the viewport before starting its schedule request.
   useEffect(() => {
+    const node = sectionRef.current;
+    if (!node || typeof IntersectionObserver === 'undefined') {
+      setNearViewport(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setNearViewport(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '500px 0px' },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  // Fetch each day locally (same output as a week-fetch), once the widget
+  // approaches the viewport; the existing cache still serves repeat visits.
+  useEffect(() => {
+    if (!nearViewport) return;
     let cancelled = false;
     const load = async () => {
       setLoading(true);
@@ -303,7 +328,7 @@ export const MiniSchedule: React.FC = () => {
     return () => {
       cancelled = true;
     };
-  }, [selectedDay]);
+  }, [selectedDay, nearViewport]);
 
   const dayEntries = useMemo(
     () =>
@@ -323,7 +348,11 @@ export const MiniSchedule: React.FC = () => {
   const visible = dayEntries.slice(0, MAX_ROWS);
 
   return (
-    <Section className='home-schedule-glass' aria-label='Airing schedule'>
+    <Section
+      ref={sectionRef}
+      className='home-schedule-glass'
+      aria-label='Airing schedule'
+    >
       <TitleBlock>
         <Subtitle>Estimated</Subtitle>
         <HeaderLink to='/schedule'>Airing Schedule</HeaderLink>
