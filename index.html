@@ -64,6 +64,8 @@
     <!-- These artwork hosts are only needed on specific content pages.
          Resolve DNS early without opening idle TLS connections on Home. -->
     <link rel="dns-prefetch" href="https://image.tmdb.org" />
+    <!-- The active homepage hero may use TMDB-hosted title artwork. -->
+    <link rel="preconnect" href="https://image.tmdb.org" crossorigin />
     <link rel="dns-prefetch" href="https://artworks.thetvdb.com" />
     <!-- Fonts: Rubik is the only family actually used (the Agbalumo/Orbitron
          tokens are defined but never referenced — they were 4 dead font
