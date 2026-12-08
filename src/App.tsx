@@ -128,9 +128,9 @@ if (
   void import('./pages/Home').catch(() => undefined);
 }
 
-// Load anime detail/player page code on intent, while the user is hovering,
-// focusing, or pressing an anime link. This keeps first-load bundles small
-// and lets the browser fetch the next route before React navigates to it.
+// Load the Watch page code on hover, but defer the heavier anime/episode
+// data requests until a real activation intent (press or keyboard focus).
+// This avoids firing backend requests while someone casually scans the grid.
 type PreloadableRoute = 'watch';
 const preloadedRouteChunks = new Set<PreloadableRoute>();
 
@@ -195,7 +195,9 @@ function App() {
         (segments[1] === 'info' || segments[1] === 'watch')
       ) {
         preloadRouteChunk('watch');
-        preloadAnimeRouteData(segments[2]);
+        if (event.type !== 'pointerover') {
+          preloadAnimeRouteData(segments[2]);
+        }
       }
     };
 
